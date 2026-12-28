@@ -1,0 +1,6 @@
+theta=0.02: eta^jm - eta0 = +5.256e-05 | un lato, A invertito: +5.256e-05 (optimal) | B invertito: +8.821e-06 (optimal)
+theta=0.05: eta^jm - eta0 = +3.280e-04 | un lato, A invertito: +3.278e-04 (optimal) | B invertito: +5.503e-05 (optimal)
+theta=0.10: eta^jm - eta0 = +1.304e-03 | un lato, A invertito: +1.301e-03 (optimal) | B invertito: +2.186e-04 (optimal)
+theta=0.20: eta^jm - eta0 = +5.041e-03 | un lato, A invertito: +4.986e-03 (optimal) | B invertito: +8.526e-04 (optimal)
+theta=0.40: eta^jm - eta0 = +1.316e-02 | un lato, A invertito: +1.211e-02 (optimal) | B invertito: +3.145e-03 (optimal)
+theta=0.60: eta^jm - eta0 = +1.908e-02 | un lato, A invertito: +1.433e-02 (optimal) | B invertito: +6.514e-03 (optimal)

@@ -565,6 +565,235 @@ def run_constants():
         print(f"{d:4d}  " + "  ".join(decimals(x, 6) for x in table[d]))
 
 
+# ------------------------------------------------- V10-V12, one basis against any POVM
+def rank(A):
+    """Exact rank over Q(i)."""
+    M, rk = [list(r) for r in A], 0
+    for c in range(len(M[0])):
+        p = next((i for i in range(rk, len(M)) if M[i][c] != GQ(0)), None)
+        if p is None:
+            continue
+        M[rk], M[p] = M[p], M[rk]
+        f = M[rk][c].inv()
+        for i in range(rk + 1, len(M)):
+            g = M[i][c] * f
+            M[i] = [x - g * y for x, y in zip(M[i], M[rk])]
+        rk += 1
+    return rk
+
+
+def surely_positive(z):
+    """Sufficient exact test for x + y*sqrt(n) > 0: x > 0 and x^2 > n y^2."""
+    x, y = real(z.x), real(z.y)
+    return x > 0 and x * x > z.n * y * y
+
+
+def grouped_povm(d, families, sizes, rng):
+    """POVM with elements of any rank.  Exact rank-one POVMs with the given numbers
+    of outcomes are scaled by rational weights of sum one, pooled, shuffled and
+    grouped; the last outcome takes what is left.  Each outcome is the pair
+    (list of terms (weight, projector), matrix)."""
+    q = [rng.randint(1, 5) for _ in families]
+    pool = [(F(s, sum(q)), w, R) for s, N in zip(q, families) for w, R in random_povm(N, d, rng)]
+    rng.shuffle(pool)
+    sizes = list(sizes) + [len(pool) - sum(sizes)]
+    assert min(sizes) >= 1
+    out = []
+    for m in sizes:
+        group, pool = pool[:m], pool[m:]
+        M = zeros(d)
+        for s, w, R in group:
+            M = add(M, sc(s, sc(w, R)))
+        out.append(([(s * w, R) for s, w, R in group], M))
+    return out
+
+
+def constants(d):
+    """r = sqrt d, gamma, eta0 in Q(sqrt d)."""
+    r = QS(0, 1, d)
+    return r, (r * (r + 1) * 2).inv(), (r + 1) * (r * 2).inv()
+
+
+def g_ops(d, A, Bm, r, gam):
+    """gamma alpha_a (I + r P_a) B_b (I + r P_a); alpha_a = 1 for a basis."""
+    I, Bl = lift(eye(d), d), [lift(M, d) for M in Bm]
+    out = []
+    for w, P in A:
+        K = add(I, sc(r, lift(P, d)))
+        out.append([sc(gam * w, mul(mul(K, M), K)) for M in Bl])
+    return out
+
+
+def pair_sums(A, Bm):
+    """Sums over k < l, k and l different from a, of alpha_k alpha_l (P_k - P_l) B_b (P_k - P_l)."""
+    T = {}
+    for (k, (wk, Pk)), (l, (wl, Pl)) in combinations(enumerate(A), 2):
+        E = sub(Pk, Pl)
+        T[k, l] = [sc(wk * wl, mul(mul(E, M), E)) for M in Bm]
+    return [[add(*(T[kl][b] for kl in T if a not in kl)) for b in range(len(Bm))]
+            for a in range(len(A))]
+
+
+def h_ops(d, S, gam, den):
+    """gamma / den times the pair sums."""
+    return [[sc(gam * F(1, den), lift(M, d)) for M in row] for row in S]
+
+
+def rows_cols(X):
+    return [add(*row) for row in X], [add(*col) for col in zip(*X)]
+
+
+def check_ingredients(d, tag, A, B, c):
+    """A is an orthonormal basis; B is a POVM and each B_b is a positive sum of projectors."""
+    r, gam, eta0 = constants(d)
+    c.that(r * r == d and gam * r * (r + 1) * 2 == 1 and eta0 * r * 2 == r + 1
+           and surely_positive(gam), f"{tag} r, gamma, eta0")
+    c.that(len(A) == d and same(add(*(P for _, P in A)), eye(d)), f"{tag} sum A = I")
+    c.that(same(add(*(M for _, M in B)), eye(d)), f"{tag} sum B = I")
+    for name, terms in [("A", A)] + [(f"B{b}", terms) for b, (terms, _) in enumerate(B)]:
+        for k, (w, R) in enumerate(terms):
+            c.that((w == 1 if name == "A" else w > 0) and same(dag(R), R)
+                   and same(mul(R, R), R) and tr(R) == GQ(1), f"{tag} {name} term {k}")
+    for b, (terms, M) in enumerate(B):
+        c.that(same(add(*(sc(w, R) for w, R in terms)), M), f"{tag} B{b} is the sum of its terms")
+
+
+def check_theorem3(d, tag, A, B, ck, ctl, with_b):
+    r, gam, eta0 = constants(d)
+    I, Bm = eye(d), [M for _, M in B]
+    check_ingredients(d, tag, A, B, ck["B"])
+    G, S = g_ops(d, A, Bm, r, gam), pair_sums(A, Bm)
+    H = h_ops(d, S, gam, d - 2)
+    for name, X in (("G", G), ("H", H)):
+        for a, row in enumerate(X):
+            for b, M in enumerate(row):
+                ck["h"].that(same(dag(M), M), f"{tag} {name}_{a},{b}")
+    (Grow, Gcol), (Hrow, Hcol) = rows_cols(G), rows_cols(H)
+    comp = [sc(gam, lift(sub(I, P), d)) for _, P in A]  # gamma (I - P_a)
+    for a, (_, P) in enumerate(A):
+        ck["1"].that(same(sub(Grow[a], Hrow[a]), sc(eta0, lift(P, d))), f"{tag} a={a}")
+        ck["2"].that(same(Hrow[a], comp[a]), f"{tag} a={a}")
+    for b, M in enumerate(Bm):
+        ck["3"].that(same(sub(Gcol[b], Hcol[b]), sc(eta0, lift(M, d))), f"{tag} b={b}")
+        ck["4"].that(same(Hcol[b], sc(gam, lift(sub(sc(d, phi(A, M)), M), d))), f"{tag} b={b}")
+    ck["5"].that(same(add(*Grow), lift(I, d)), tag)
+    ck["6"].that(same(add(*Hrow), sc(QS(1, 0, d) - eta0, lift(I, d))), tag)
+
+    # V12a, V12b
+    bad, _ = rows_cols(h_ops(d, S, gam, d - 1))
+    for a in range(d):
+        ctl["a"].that(not same(bad[a], comp[a]), f"{tag} not detected at a={a}")
+    if with_b:
+        bad, _ = rows_cols(g_ops(d, A, Bm, r + F(1, 10), gam))
+        for a, (_, P) in enumerate(A):
+            ctl["b"].that(not same(sub(bad[a], Hrow[a]), sc(eta0, lift(P, d))),
+                          f"{tag} not detected at a={a}")
+
+
+def run_theorem3(rng, ctl):
+    labels = {"B": "A basis; B_b = sum of positive multiples of rank-one projectors; sum B = I",
+              "k": "every rank 1..d occurs among the B_b; some n_B = 2, some n_B > d",
+              "h": "G_ab, H_ab Hermitian",
+              "1": "(i) sum_b G - sum_b H = eta0 P_a",
+              "2": "(ii) sum_b H = gamma (I - P_a)",
+              "3": "(iii) sum_a G - sum_a H = eta0 B_b",
+              "4": "(iv) sum_a H = gamma (d Phi_A(B_b) - B_b)",
+              "5": "(v) sum_ab G = I",
+              "6": "(vi) sum_ab H = (1-eta0) I"}
+    print("V10-V11 positivity is by form: G_ab and H_ab are sums of K B_b K^dagger with K Hermitian and")
+    print("coefficients >= 0, and each B_b is checked to be a positive sum of exact rank-one projectors")
+    for d in (3, 4, 5, 6):
+        # (numbers of outcomes of the pooled rank-one POVMs, group sizes except the last)
+        plans = [((d, d), [1]),
+                 ((d, d + 1), [2] * d),
+                 ((d, d, d + 1), range(2, d)),
+                 ((d, d + 1, d + 2), [1, 2] * (d - 1) + [1])]
+        inst = [(random_povm(d, d, rng), grouped_povm(d, fam, sizes, rng)) for fam, sizes in plans]
+        ranks = [[rank(M) for _, M in B] for _, B in inst]
+        print(f"V10 d={d}: ranks of the B_b " + " ".join("(" + ",".join(map(str, k)) + ")" for k in ranks))
+        ck = {k: Check(f"V10 d={d} {v}") for k, v in labels.items()}
+        ck["k"].that({x for k in ranks for x in k} == set(range(1, d + 1)), "ranks")
+        ck["k"].that(any(len(k) == 2 for k in ranks) and any(len(k) > d for k in ranks), "n_B")
+        for i, (A, B) in enumerate(inst):
+            check_theorem3(d, f"d={d} instance {i} (n_B={len(B)})", A, B, ck, ctl, with_b=i == 0)
+        for c in ck.values():
+            c.close()
+
+
+def random_stochastic(n, d, rng):
+    """n x d rational matrix, entries >= 0, every column of sum one."""
+    cols = []
+    for _ in range(d):
+        x = [rng.randint(0, 4) for _ in range(n)]
+        x[rng.randrange(n)] += 1
+        cols.append([F(v, sum(x)) for v in x])
+    return [list(r) for r in zip(*cols)]
+
+
+def run_corollary(rng):
+    valid = Check("V11 bases, B, weights p_k and stochastic matrices pi_k are valid; sum A = I")
+    coarse = Check("V11 coarse-graining cases: A_a are projectors, at least one of rank >= 2")
+    cases = [(3, 2, None), (3, 5, None), (4, 3, None), (5, 6, None), (6, 4, None),
+             (4, None, (2, 1, 1)), (5, None, (3, 2))]
+    done = []
+    for d, nA, blocks in cases:
+        r, gam, eta0 = constants(d)
+        bases = [random_povm(d, d, rng) for _ in range(2)]
+        B = grouped_povm(d, (d, d + 1), [1, 2], rng)
+        if blocks is None:
+            p1 = F(rng.randint(1, 6), 7)
+            p, pi = (p1, 1 - p1), [random_stochastic(nA, d, rng) for _ in range(2)]
+            text = f"p = ({p[0]},{p[1]})"
+        else:  # the second basis has weight zero
+            nA, of = len(blocks), [a for a, m in enumerate(blocks) for _ in range(m)]
+            p, pi = (F(1), F(0)), [[[F(int(of[i] == a)) for i in range(d)] for a in range(nA)]] * 2
+            text = "p = (1,0), blocks " + "+".join(map(str, blocks))
+        tag = f"d={d} n_A={nA} n_B={len(B)} {text}"
+        for k, X in enumerate(bases):
+            check_ingredients(d, f"{tag} basis {k}", X, B, valid)
+            valid.that(all(x >= 0 for row in pi[k] for x in row)
+                       and all(sum(col) == 1 for col in zip(*pi[k])), f"{tag} pi_{k}")
+        valid.that(min(p) >= 0 and sum(p) == 1, f"{tag} p")
+
+        Bm, ki = [M for _, M in B], [(k, i) for k in range(2) for i in range(d)]
+        A = [add(*(sc(p[k] * pi[k][a][i], bases[k][i][1]) for k, i in ki)) for a in range(nA)]
+        valid.that(same(add(*A), eye(d)), f"{tag} sum A = I")
+        if blocks:
+            for a, M in enumerate(A):
+                coarse.that(same(mul(M, M), M) and rank(M) == blocks[a], f"{tag} A_{a}")
+            coarse.that(max(map(rank, A)) >= 2, f"{tag} no projector of rank >= 2")
+
+        def mix(X):
+            return [[add(*(sc(p[k] * pi[k][a][i], X[k][i][b]) for k, i in ki)) for b in range(len(B))]
+                    for a in range(nA)]
+        G = mix([g_ops(d, X, Bm, r, gam) for X in bases])
+        H = mix([h_ops(d, pair_sums(X, Bm), gam, d - 2) for X in bases])
+        (Grow, Gcol), (Hrow, Hcol) = rows_cols(G), rows_cols(H)
+        c, I = Check(f"V11 {tag}: marginals eta0 A, eta0 B; sum G, sum H"), lift(eye(d), d)
+        for a in range(nA):
+            c.that(same(sub(Grow[a], Hrow[a]), sc(eta0, lift(A[a], d))), f"row {a}")
+        for b in range(len(B)):
+            c.that(same(sub(Gcol[b], Hcol[b]), sc(eta0, lift(Bm[b], d))), f"column {b}")
+        c.that(same(add(*Grow), I), "sum G = I")
+        c.that(same(add(*Hrow), sc(QS(1, 0, d) - eta0, I)), "sum H = (1-eta0) I")
+        done.append(c)
+    for c in (valid, coarse, *done):
+        c.close()
+
+
+def run_povm_control(rng, control):
+    """V12c: the formulas of V10 for a four-outcome rank-one POVM in d = 3."""
+    d = 3
+    _, gam, _ = constants(d)
+    for i in range(4):
+        A = random_povm(4, d, rng)
+        B = grouped_povm(d, (d, d + 1), [1, 2], rng)
+        assert len(A) == 4
+        Hrow, _ = rows_cols(h_ops(d, pair_sums(A, [M for _, M in B]), gam, d - 2))
+        fails = [not same(Hrow[a], sc(gam * w, lift(sub(eye(d), P), d))) for a, (w, P) in enumerate(A)]
+        control.that(any(fails), f"instance {i} not detected at any a")
+
+
 def main():
     print(f"Exact verifier; seed {SEED}; [n] = number of identities or inequalities checked")
     controls = run_general()
@@ -572,6 +801,15 @@ def main():
     run_unbiased(v9c)
     run_constants()
     for c in (*controls.values(), v9c):
+        c.close()
+    rng = random.Random(SEED + 1)  # V1-V9 keep their own generator
+    ctl = {"a": Check("V12a control: d-1 in place of d-2 in H breaks (ii)"),
+           "b": Check("V12b control: r = sqrt d + 1/10 in G breaks (i)"),
+           "c": Check("V12c control: d=3, four-outcome rank-one POVM in place of the basis breaks (ii)")}
+    run_theorem3(rng, ctl)
+    run_corollary(rng)
+    run_povm_control(rng, ctl["c"])
+    for c in ctl.values():
         c.close()
     print(f"checks counted: {TOTAL[0]}")
     print(f"RESULT: FAILED ({len(FAILED)})" if FAILED else "RESULT: ALL PASS")

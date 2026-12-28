@@ -1,38 +1,26 @@
-# Exact verification of the note (2026-12-28, v01)
+# Verifier report: checks V10, V11, V12
 
-**Result: ALL PASS**, 36 PASS lines, 0 FAIL, 9659 individual checks, about 35 s. Python 3.12 standard library, fixed seed, no floating point. Output: `check_output.txt`.
+**Result.** `98_utility/verify.py` ends with `checks counted: 11630` and `RESULT: ALL PASS` (exit status 0). No identity of V10 or V11 failed. The full output is in `check_output.txt`.
 
-| Check | Content | Count |
+| Check | Count | Content |
 |---|---|---|
-| V1 | POVM validity | 216 |
-| V2 | squares U_ab, V_ab | 3744 |
-| V3 | C^B_a, C^A_b as explicit sums of squares | 180 |
-| V4 | D_ab Hermitian, D^2 = (1-c2) D, 0 <= c2 <= 1 | 468 |
-| V5 | Theorem 1: signs, row and column identities, total sums | 936 |
-| V6 | Lemma 2: five sums and their five mirror images | 1980 |
-| V7 | Theorem 2 examples, d = 3 (4 outcomes) and d = 4 (8 outcomes) | 229 |
-| V8 | constants, d = 3..200 | 1199 |
-| V9 | negative controls (a) 270, (b) 418, (c) 19, all detected | 707 |
+| V1–V9 | 9659 | unchanged |
+| V10 | 1504 | 1168 validity, rank and Hermiticity checks; 336 matrix identities (i)–(vi) |
+| V11 | 373 | 313 validity checks; 60 matrix identities |
+| V12 | 94 | V12a 72, V12b 18, V12c 4 |
 
-Instances for V1-V6: d = 3, 4, 5; five random pairs each, (d,d), (d,d+1), (d+1,d+2), (d+2,d+3), (d+3,d), plus A = B = computational basis (c2 = 0 or 1); four values of r each.
+**Instances.**
+- V10: d = 3, 4, 5, 6, four instances each (no reduction for d = 6). B pools two or three exact rank-one POVMs, with n_B = 2 and n_B > d in every dimension. Exact ranks of all B_b are printed, and every rank from 1 to d occurs in each dimension.
+- V11: five mixtures of two bases (d = 3, 3, 4, 5, 6; n_A = 2, 5, 3, 6, 4) and two coarse-grainings with p = (1, 0): d = 4 in blocks 2+1+1, d = 5 in blocks 3+2. In these two, A_a is checked to be a projector of the expected rank.
+- V12a runs on all V10 instances, V12b on the first instance of each dimension, V12c on four POVMs in d = 3.
+- V10–V12 use their own generator with seed 13544, so the V1–V9 instances do not change.
 
-## Problem found in the note
+**Positivity.** No eigenvalues are computed. G_ab and H_ab are built as sums of K B_b K† with K Hermitian (I + rP_a or P_k − P_l) and coefficients ≥ 0; γ > 0 is checked exactly. For each B_b the program keeps its list of terms and checks that every weight is positive, that every term is a rank-one projector, that the terms sum to B_b, and that the B_b sum to I. In V11, p_k ≥ 0 and π_k(a|i) ≥ 0 are checked too.
 
-The [DFK] (50) column of the table has two wrong last digits. From the formula 2s/(3d-2+s):
-- d = 4: the note has "0.69210"; the value is 0.692084, so 0.69208.
-- d = 9: the note has "0.59670"; the value is 0.596694, so 0.59669.
+**Reproducibility.** Two runs gave identical output. All V1–V9 lines, the table included, are the same as in `2026-12-28_verifica_v01/check_output.txt`; only the total count differs. Run time: 61 s and 72 s in the two runs (38 s for the previous version).
 
-The other seven table entries are correct. No theorem or proof step depends on these two digits. The verifier prints the values but has no PASS/FAIL line for this comparison.
+**Test of the verifier.** On scratch copies restricted to the new checks (d = 3, 4), nine deliberate corruptions were each reported as FAIL with exit status 1: η0, d − 2, r in G, the pairs k < l, a negative weight, a non-stochastic π, and each control made inert.
 
-## Deviations from the specification
-
-- V7 (ii): the second family is an orthonormal basis and unbiased to A, so no replacement was needed.
-- The fourth r is the largest multiple of 1/100 allowed. For d = 5 it is 5/2, exactly the limit, where y2 = 0.
-- V9a is applied only for r > 0 (y1 = 0 at r = 0), V9b only for 0 < c2 < 1 (the corruption is invisible at c2 = 0).
-- Added: exact check in Q(sqrt(4d+5)) that r_d is a root and eta(r_d) = eta_star(d), d = 3..200.
-- Results are grouped, one line per check and dimension.
-
-## Not covered
-
-- V1-V7 test the identities on finitely many exact instances; they do not prove them for all POVMs or all d.
-- Not tested: reduction to rank-one POVMs, upper bound of Theorem 2, eta_star > beta_d for d > 200 (the note argues it for d >= 8), and everything in Section 5.
+**Remarks.**
+- V12c uses the formula of the task, with no factor α_a on H_ab. By hand (confirmed exactly in a separate scratch run on three POVMs, not in `verify.py`), Σ_b H_ab − γα_a(I − P_a) = γ(d−1)(1−α_a)/(d−2) · I, so (ii) fails exactly for the outcomes with α_a ≠ 1. With an extra factor α_a on H_ab it also fails exactly when α_a ≠ 1 (by hand only).
+- Nothing in the specification had to be changed or left out.

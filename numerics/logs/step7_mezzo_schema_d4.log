@@ -1,0 +1,19 @@
+istanza  0 forma (4,4): eta_AB 0.750000 (+1.94e-10, mu 0.3750) optimal | eta_BA 0.750000 (+1.94e-10, mu 0.3750) optimal
+istanza  1 forma (4,4): eta_AB 0.789099 (+3.91e-02, mu 0.3945) optimal_inaccurate | eta_BA 0.789007 (+3.90e-02, mu 0.3945) optimal
+istanza  2 forma (4,6): eta_AB 0.750000 (+2.21e-10, mu 0.3750) optimal | eta_BA 0.750000 (+1.76e-10, mu 0.3750) optimal
+istanza  3 forma (4,4): eta_AB 0.765710 (+1.57e-02, mu 0.3829) optimal | eta_BA 0.765436 (+1.54e-02, mu 0.3827) optimal
+istanza  4 forma (4,8): eta_AB 0.770535 (+2.05e-02, mu 0.3853) optimal | eta_BA 0.767250 (+1.73e-02, mu 0.3836) optimal_inaccurate
+istanza  5 forma (4,4): eta_AB 0.757255 (+7.25e-03, mu 0.3786) optimal | eta_BA 0.757420 (+7.42e-03, mu 0.3787) optimal_inaccurate
+istanza  7 forma (4,8): eta_AB 0.764287 (+1.43e-02, mu 0.3821) optimal | eta_BA 0.761567 (+1.16e-02, mu 0.3808) optimal_inaccurate
+istanza 10 forma (4,4): eta_AB 0.750000 (+1.94e-10, mu 0.3750) optimal | eta_BA 0.750000 (+1.94e-10, mu 0.3750) optimal
+istanza 11 forma (4,4): eta_AB 0.815121 (+6.51e-02, mu 0.4076) optimal | eta_BA 0.814954 (+6.50e-02, mu 0.4075) optimal
+istanza 12 forma (4,6): eta_AB 0.750000 (+2.21e-10, mu 0.3750) optimal | eta_BA 0.750000 (+1.76e-10, mu 0.3750) optimal
+istanza 14 forma (6,6): eta_AB 0.785354 (+3.54e-02, mu 0.3927) optimal | eta_BA 0.784064 (+3.41e-02, mu 0.3920) optimal_inaccurate
+istanza 15 forma (6,6): eta_AB 0.770428 (+2.04e-02, mu 0.3852) optimal_inaccurate | eta_BA 0.770272 (+2.03e-02, mu 0.3851) optimal_inaccurate
+istanza 17 forma (4,5): eta_AB 0.770559 (+2.06e-02, mu 0.3853) optimal | eta_BA 0.770148 (+2.01e-02, mu 0.3851) optimal
+istanza 18 forma (4,5): eta_AB 0.760355 (+1.04e-02, mu 0.3802) optimal | eta_BA 0.759963 (+9.96e-03, mu 0.3800) optimal
+istanza 19 forma (6,6): eta_AB 0.800136 (+5.01e-02, mu 0.4001) optimal | eta_BA 0.800571 (+5.06e-02, mu 0.4003) optimal
+istanza 20 forma (4,4): eta_AB 0.750000 (+1.94e-10, mu 0.3750) optimal | eta_BA 0.750000 (+1.94e-10, mu 0.3750) optimal
+istanza 21 forma (4,4): eta_AB 0.808584 (+5.86e-02, mu 0.4043) optimal | eta_BA 0.808078 (+5.81e-02, mu 0.4040) optimal
+istanza 22 forma (4,7): eta_AB 0.750000 (+1.26e-08, mu 0.3750) optimal_inaccurate | eta_BA 0.750000 (+1.98e-10, mu 0.3750) optimal
+S=False mu_fisso=True  minimo: 0.750000  eta0: 0.750000

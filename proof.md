@@ -1,4 +1,4 @@
-# Jointly measurable noise: a bound for general measurements (PC-13543, partial result)
+# Jointly measurable noise: bounds for general measurements (PC-13543, partial result)
 
 ## Result
 
@@ -10,6 +10,8 @@ Moreover $\eta^*_d\ \ge\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$.
 
 **Theorem 2.** Let $d\ge3$ and let $A_a=\alpha_a|\varphi_a\rangle\langle\varphi_a|$, $B_b=\beta_b|\psi_b\rangle\langle\psi_b|$ be rank-one POVMs with $|\langle\varphi_a|\psi_b\rangle|^2=1/d$ for all $a,b$. Then $\eta^{\rm jm}(A,B)=\eta_0(d)$. Example with $B$ not projective: $A$ the computational basis and $B_b=\frac dn|f_b\rangle\langle f_b|$, $f_b=d^{-1/2}(1,\omega^b,\dots,\omega^{(d-1)b})$, $\omega=e^{2\pi i/n}$, $b=0,\dots,n-1$, for any $n>d$.
 
+**Theorem 3.** Let $d\ge3$, let $A=(P_a)_{a=1}^d$ be a rank-one projective measurement (an orthonormal basis) and let $B$ be any POVM on $\mathbb C^d$, with any number of outcomes and elements of any rank. Then $\eta^{\rm jm}(A,B)\ge\eta_0(d)$. The same holds when $A$ is any projective measurement and, more generally, when $A_a=\sum_kp_k\sum_i\pi_k(a|i)P^k_i$ with rank-one projective measurements $P^k$, probabilities $p_k$ and stochastic matrices $\pi_k$. By Theorem 2 the bound is attained in this class also when $B$ is not projective.
+
 **Corollary.** For every $d\ge3$: $\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}\ \le\ \chi^{\rm jm}(d)\ \le\ \eta_0(d)$, so $\chi^{\rm jm}(d)=\tfrac12+\tfrac1{2\sqrt d}+O(1/d)$. The lower bound $\eta^*_d$ exceeds the bound (50) of [DFK] for every $d\ge3$ (that bound is $\tfrac12+O(1/d)$).
 
 | $d$ | [DFK] (50) | $\eta^*_d$ | $\eta_0(d)$ |
@@ -18,13 +20,13 @@ Moreover $\eta^*_d\ \ge\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$.
 | 4 | 0.69208 | 0.72391 | 0.75000 |
 | 9 | 0.59669 | 0.65009 | 0.66667 |
 
-**Not proved here:** $\chi^{\rm jm}(d)=\eta_0(d)$, that is, the bound $\eta_0(d)$ for all POVM pairs. Section 5 gives a sufficient condition and the numerical evidence.
+**Not proved here:** $\chi^{\rm jm}(d)=\eta_0(d)$. After Theorem 3 the open case is a pair in which neither measurement has the form of Theorem 3, for example two extremal rank-one POVMs that are not bases; for such pairs only Theorem 1 is proved. Section 6 gives a sufficient condition and the numerical evidence.
 
 ## Earlier work
 
 - [DFK] define $\eta^{\rm jm}$, prove the bound (50) for all pairs, compute $\eta^{\rm jm}=\eta_0(d)$ for mutually unbiased bases, and conjecture that no pair of bases does worse. The parent (60)–(61) of [DFK] and their inequality (63) are used below.
-- [P111] proves that conjecture: $\eta^{\rm jm}\ge\eta_0(d)$ for every pair of orthonormal bases, $d\ge3$. Its noise parent uses orthogonality of the basis projectors and does not extend to POVMs (Section 5). It states that it has no general-POVM extension.
-- The review of Physics Commons issue 6944 names a bound for general measurements as open. This note gives one; it is not the sharp one.
+- [P111] proves that conjecture: $\eta^{\rm jm}\ge\eta_0(d)$ for every pair of orthonormal bases, $d\ge3$. Its noise parent is the average of two halves, and each half needs one of the two measurements to be a basis. It states that it has no general-POVM extension. Theorem 3 uses one half alone, with a one-sided mixture parent; this leaves the other measurement free.
+- The review of Physics Commons issue 6944 names a bound for general measurements as open. This note gives the sharp bound when one of the two measurements is projective (Theorem 3) and a bound that is not sharp for all pairs (Theorem 1).
 
 ## 1. Notation and building blocks
 
@@ -66,19 +68,37 @@ The derivative of $\eta$ has the sign of $d^2-dr-(d+1)r^2$, so on $r\ge0$ it is 
 
 *Example.* $\sum_b\frac dn|f_b\rangle\langle f_b|$ has entries $\frac1n\sum_b\omega^{(j-k)b}=\delta_{jk}$ because $|j-k|<n$; every $|\langle e_j|f_b\rangle|^2=1/d$. ∎
 
-## 4. Proof of the Corollary
+## 4. Proof of Theorem 3
+
+Let $r=\sqrt d$ and $\gamma=1/(2\sqrt d(\sqrt d+1))$, so that $\gamma(\sqrt d+1)^2=\eta_0(d)$ and $\gamma(d-1)=1-\eta_0(d)$. Write $\Phi_A(X)=\sum_aP_aXP_a$ and put
+$$G_{ab}=\gamma\,(I+rP_a)\,B_b\,(I+rP_a),\qquad H_{ab}=\frac{\gamma}{d-2}\sum_{\substack{k<l\\ k,l\ne a}}(P_k-P_l)\,B_b\,(P_k-P_l).$$
+Both are positive. $H$ is the map (4) of [P111] applied to $B_b$; for rank-one $B_b$, $G_{ab}$ is a multiple of $V_{ab}$ of Section 1.
+
+*Sums over $b$.* Since $\sum_bB_b=I$: $\sum_bG_{ab}=\gamma(I+rP_a)^2=\gamma[I+(d+2\sqrt d)P_a]$. Since $(P_k-P_l)^2=P_k+P_l$ and each $k\ne a$ lies in $d-2$ of the pairs: $\sum_bH_{ab}=\gamma(I-P_a)$. So $\sum_bG_{ab}-\sum_bH_{ab}=\gamma(\sqrt d+1)^2P_a=\eta_0(d)P_a$.
+
+*Sums over $a$.* Since $\sum_aP_a=I$: $\sum_aG_{ab}=\gamma[(d+2\sqrt d)B_b+d\,\Phi_A(B_b)]$. Each pair $k<l$ is admitted by $d-2$ values of $a$, and $\sum_{k<l}(P_k-P_l)X(P_k-P_l)=d\,\Phi_A(X)-X$, so $\sum_aH_{ab}=\gamma[d\,\Phi_A(B_b)-B_b]$. So $\sum_aG_{ab}-\sum_aH_{ab}=\gamma(\sqrt d+1)^2B_b=\eta_0(d)B_b$.
+
+*Total.* $\sum_{ab}H_{ab}=\gamma(d-1)I=(1-\eta_0(d))I$. Hence $M_a=(I-P_a)/(d-1)$, $N_b=(d\,\Phi_A(B_b)-B_b)/(d-1)$ is a compatible noise pair with parent $H/(1-\eta_0)$, and $G$ is a parent of $\eta_0A+(1-\eta_0)M$, $\eta_0B+(1-\eta_0)N$.
+
+*General $A$.* Let $(G^k,H^k)$ be the two families above for the pair $(P^k,B)$ and put $G_{ab}=\sum_kp_k\sum_i\pi_k(a|i)G^k_{ib}$, and the same for $H$. The identities above are linear: $\sum_bG_{ab}-\sum_bH_{ab}=\eta_0A_a$, $\sum_aG_{ab}-\sum_aH_{ab}=\eta_0B_b$ (because $\sum_a\pi_k(a|i)=1$) and $\sum_{ab}H_{ab}=(1-\eta_0)I$. A projective measurement is the case of one basis and a deterministic $\pi$. ∎
+
+The noise pair is not symmetric in $A$ and $B$: the measurement $A$ receives the inverted noise only. The definition of $\eta^{\rm jm}$ allows this.
+
+## 5. Proof of the Corollary
 
 The two bounds are Theorem 1 and the value $\eta_0(d)$ of a mutually unbiased pair of bases ([DFK] (75)), which exists in every dimension. For the comparison with [DFK] (50), $\beta_d=2s/(3d-2+s)$ with $s=\sqrt{d^2+4d-4}$: from $d+1<s<d+2$, $\beta_d-\tfrac12<4/(4d-1)$, while $\eta(\sqrt d)-\tfrac12>1/(2(\sqrt d+1))$; the second exceeds the first when $4d-8\sqrt d-9\ge0$, that is $d\ge8$. For $3\le d\le7$ the inequality $\eta^*_d>\beta_d$ is checked by the verifier. ∎
 
-## 5. The sharp bound: a sufficient condition and evidence (not a proof)
+## 6. The remaining case: a sufficient condition and evidence (not a proof)
 
-Taking $r=\sqrt d$ and keeping $\Phi_B(P_a)$ in the noise, the parent $G$ of [DFK] (60) gives for every rank-one pair
-$$\sum_bG_{ab}=\eta_0(d)A_a+(1-\eta_0(d))M_a,\qquad M_a=\frac{\alpha_a}{2(d-1)}\bigl[I-2P_a+d\,\Phi_B(P_a)\bigr],$$
-and symmetrically $N_b$. So **$\eta^{\rm jm}(A,B)\ge\eta_0(d)$ whenever this explicit pair $(M,N)$ is compatible.** For bases, [P111] proves that it is. Facts found here:
+Let $A$, $B$ be rank-one and $\gamma$ as in Section 4.
 
-- $(M,N)$ depends linearly on each weight vector, so for fixed directions it suffices to treat extremal rank-one POVMs.
-- Numerically (semidefinite programs; $d=3$: 150 pairs with 3 to 9 outcomes, $d=4$: 60 pairs with 4 to 8 outcomes) $(M,N)$ was compatible in every case.
-- The construction of [P111] splits the noise into two compatible halves. For POVMs that are not bases one of the halves is not compatible in general (found numerically for a four-outcome POVM against a basis, $d=3$), so a different parent is needed.
+**One-sided condition.** $\eta^{\rm jm}(A,B)\ge\eta_0(d)$ if there are positive operators $g_{ab}$, $z_{ab}$ with
+$$\sum_b\beta_bz_{ab}=\gamma(I-P_a),\qquad\sum_b\beta_bg_{ab}=\eta_0P_a+\gamma(I-P_a),\qquad\sum_a\alpha_a(g_{ab}-z_{ab})=\eta_0Q_b :$$
+then $G_{ab}=\alpha_a\beta_bg_{ab}$ and $H_{ab}=\alpha_a\beta_bz_{ab}$ are the two parents, and $A$ receives the inverted noise only. Theorem 3 is the case in which $g_{ab}$ and $z_{ab}$ are the linear images of $Q_b$ given in Section 4. Facts found numerically (semidefinite programs):
+
+- The one-sided condition held, in both orders, in every pair tested: $d=3$, 80 pairs with 3 to 9 outcomes; $d=4$, 34 pairs with 4 to 8 outcomes. In 70 of these pairs neither POVM is a basis; there the largest visibility allowed by the condition exceeded $\eta_0(d)$ by at least $4\cdot10^{-3}$. It also held for a four-outcome flat POVM against a four-outcome POVM close to the computational basis ($d=3$), where the excess tends to zero.
+- If $A$ is not projective, linear maps that depend on $A$ only do not suffice: with $g_{ab}=\mathcal G_a(Q_b)$, $z_{ab}=\mathcal Z_a(Q_b)$, each map a sum of a completely positive and a completely copositive map, the best visibility for twelve random four-outcome POVMs in $d=3$ was between 0.780 and 0.786, below $\eta_0(3)=0.78868$. The parents of the open case must depend on both measurements.
+- The symmetric noise left by the parent (60) of [DFK], $M_a=\frac{\alpha_a}{2(d-1)}[I-2P_a+d\,\Phi_B(P_a)]$ and its mirror image, was compatible in all 210 pairs tested ($d=3,4$); its compatibility also implies $\eta^{\rm jm}\ge\eta_0(d)$.
 - Direct computation of $\eta^{\rm jm}$ for 3,600 random pairs of rank-one POVMs ($d=3$: 3 to 9 outcomes; $d=4$: 4 to 8 outcomes) found no value below $\eta_0(d)$; local minimisation for $d=3$ (24 to 32 starting points for each of five shapes) always ended within $5\cdot10^{-8}$ of $\eta_0(3)$, at pairs with all $c_{ab}^2$ close to $1/3$ (within $10^{-5}$ in the best ones).
 
 **Conjecture.** $\chi^{\rm jm}(d)=\eta_0(d)$ for every $d\ge3$, and a rank-one pair attains it exactly when it is mutually unbiased.

@@ -1,0 +1,17 @@
+d=3 n_B=2: errore massimo sulle identita' 5.6e-16, autovalore minimo di G e H -6.7e-17
+d=3 n_B=3: errore massimo sulle identita' 9.1e-16, autovalore minimo di G e H -1.4e-17
+d=3 n_B=4: errore massimo sulle identita' 3.3e-16, autovalore minimo di G e H -5.4e-17
+d=3 n_B=7: errore massimo sulle identita' 6.7e-16, autovalore minimo di G e H -2.3e-17
+d=4 n_B=2: errore massimo sulle identita' 3.3e-16, autovalore minimo di G e H -2.1e-17
+d=4 n_B=4: errore massimo sulle identita' 6.7e-16, autovalore minimo di G e H -2.5e-17
+d=4 n_B=5: errore massimo sulle identita' 2.1e-16, autovalore minimo di G e H -1.7e-17
+d=4 n_B=9: errore massimo sulle identita' 2.8e-16, autovalore minimo di G e H -2.2e-17
+d=5 n_B=2: errore massimo sulle identita' 4.5e-16, autovalore minimo di G e H -2.8e-17
+d=5 n_B=5: errore massimo sulle identita' 3.9e-16, autovalore minimo di G e H -9.3e-18
+d=5 n_B=6: errore massimo sulle identita' 3.3e-16, autovalore minimo di G e H -8.3e-18
+d=5 n_B=11: errore massimo sulle identita' 3.3e-16, autovalore minimo di G e H -1.2e-17
+d=7 n_B=2: errore massimo sulle identita' 4.4e-16, autovalore minimo di G e H -4.8e-17
+d=7 n_B=7: errore massimo sulle identita' 3.3e-16, autovalore minimo di G e H -9.2e-18
+d=7 n_B=8: errore massimo sulle identita' 2.8e-16, autovalore minimo di G e H -1.7e-17
+d=7 n_B=15: errore massimo sulle identita' 3.9e-16, autovalore minimo di G e H -2.0e-17
+errore massimo complessivo: 9.1e-16

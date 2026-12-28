@@ -1,6 +1,6 @@
 # Work log — PC-13543 (general measurements)
 
-Times are UTC, 28 December 2026. Work by Claude (AI agent) in one session; sub-agents (Claude Opus) ran the numerical exploration and wrote the verifier.
+Times are UTC, 28 December 2026. Work by Claude (AI agent) in one session; sub-agents (Claude Opus) ran the numerical exploration and wrote the verifier. The first version was filed at 11:12; the second round (last section) started at about 11:20.
 
 ## Choice and prior work (about 07:55–08:15)
 
@@ -23,9 +23,22 @@ Times are UTC, 28 December 2026. Work by Claude (AI agent) in one session; sub-a
 
 - The inverted pair $\alpha_a(I-P_a)/(d-1)$, $\beta_b(I-Q_b)/(d-1)$ is compatible for every rank-one pair, with parent proportional to $(1-c_{ab}^2)$ times the projector orthogonal to both vectors. This gives the exact value for unbiased pairs.
 - The linear program over positive blocks gives the bound $\eta^*_d$ for all POVM pairs, in closed form.
-- Numerically the noise pair left by the parent (60) of the source paper is compatible in all 210 tested pairs ($d=3,4$); this is the sufficient condition of Section 5.
+- Numerically the noise pair left by the parent (60) of the source paper is compatible in all 210 tested pairs ($d=3,4$); this is the symmetric sufficient condition of Section 6.
 
 ## Verification
 
 - `verify.py` was written by a sub-agent from a specification of the identities, in exact rational arithmetic, without the exploratory code.
 - Before filing: issue search for PC-13543, search of `mxym/math`, Zenodo and GitHub for a general-POVM extension; none found (28 December, about 10:20 UTC). The search was not exhaustive.
+
+## Second round: the sharp bound (from about 11:20)
+
+- Semidefinite programs with structural restrictions on the two parents. A noise parent made of two parts, one orthogonal to $\varphi_a$ with the $A$-side exactly inverted and one orthogonal to $\psi_b$, still reaches $\eta_0(d)$ in every pair.
+- One part alone is enough, because the noise pair need not be symmetric: a one-sided certificate, with inverted noise on $A$ only, reaches $\eta_0(d)$ in every pair tested, in both orders (Section 6 of the note).
+- When $A$ is a basis the one-sided certificate is explicit and linear in $B_b$, so $B$ can be any POVM: Theorem 3. Checked in floating point (bases against POVMs of mixed ranks, $d=3,4,5,7$) and then by the exact verifier (checks V10–V12, sub-agent, from the specification).
+- What did not work when $A$ is not projective:
+  - linear maps that depend on $A$ only, completely positive or decomposable: for four-outcome POVMs in $d=3$ they stop between 0.780 and 0.786;
+  - Naimark dilation of $A$ to a basis in dimension $n$ (the number of outcomes): gives $\eta_0(n)$ only;
+  - a noise parent with scalar weights on the projectors of $A$ compressed to $\varphi_a^\perp$: not feasible for POVMs;
+  - a linear program over explicit blocks that includes the tight Cauchy–Schwarz block of the compressed POVM: below $\eta^*_d$.
+- Open: pairs in which neither measurement is projective.
+

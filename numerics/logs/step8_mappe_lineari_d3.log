@@ -1,0 +1,15 @@
+d=3 n=4 modo=dec eta0=0.788675
+base: eta=0.788675 optimal
+istanza  0: eta=0.785287 (-3.39e-03) optimal_inaccurate
+istanza  1: eta=0.781559 (-7.12e-03) optimal_inaccurate
+istanza  2: eta=0.786040 (-2.64e-03) optimal_inaccurate
+istanza  3: eta=0.783375 (-5.30e-03) optimal_inaccurate
+istanza  4: eta=0.783421 (-5.25e-03) optimal_inaccurate
+istanza  5: eta=0.780822 (-7.85e-03) optimal_inaccurate
+istanza  6: eta=0.781161 (-7.51e-03) optimal_inaccurate
+istanza  7: eta=0.784855 (-3.82e-03) optimal_inaccurate
+istanza  8: eta=0.782812 (-5.86e-03) optimal_inaccurate
+istanza  9: eta=0.779622 (-9.05e-03) optimal_inaccurate
+istanza 10: eta=0.782170 (-6.51e-03) optimal_inaccurate
+istanza 11: eta=0.784873 (-3.80e-03) optimal_inaccurate
+minimo: 0.7796221743276046 eta0: 0.7886751345948129
