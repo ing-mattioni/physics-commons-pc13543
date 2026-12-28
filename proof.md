@@ -43,6 +43,8 @@ $\sum_b\beta_bU_{ab}=(d+2r)P_a+r^2\Phi_B(P_a)$, $\ \sum_b\beta_bV_{ab}=I+(2r+r^2
 The sums over $a$ with weights $\alpha_a$ are the mirror images.
 *Proof.* Use $\sum_b\beta_bQ_b=I$, $\sum_b\beta_b=d$, $\sum_b\beta_bc_{ab}^2=1$, $\sum_b\beta_bc_{ab}^2Q_b=\Phi_B(P_a)$ and $\Phi_A(I)=I$. ∎
 
+In particular the pair $\alpha_a(I-P_a)/(d-1)$, $\beta_b(I-Q_b)/(d-1)$ is compatible for every pair of rank-one POVMs when $d\ge3$, with parent $\alpha_a\beta_bD_{ab}/((d-1)(d-2))$.
+
 ## 2. Proof of Theorem 1
 
 Fix $r$ with $0\le r\le d/\sqrt{d-1}$ and put
@@ -54,7 +56,7 @@ The choice of $y_1,y_2$ cancels the terms in $I$ and in $\Phi_B(P_a)$, and
 $$\sum_bG_{ab}-\sum_bH_{ab}=\eta(r)\,A_a,\qquad \eta(r)=\frac{d+1+4r+(1+d^{-2})r^2}{2d+4r+2r^2}.$$
 The same holds for the sums over $a$, with $B_b$. Summing over $a$: $\sum_{ab}G_{ab}=I$ and $\sum_{ab}H_{ab}=(1-\eta(r))I$. Hence $M_a=\sum_bH_{ab}/(1-\eta)$, $N_b=\sum_aH_{ab}/(1-\eta)$ is a compatible noise pair with parent $H/(1-\eta)$, and $G$ is a parent of $\eta A+(1-\eta)M$, $\eta B+(1-\eta)N$. So $\eta^{\rm jm}(A,B)\ge\eta(r)$.
 
-The derivative of $\eta$ vanishes for $r\ge0$ only at the root $r_d$ of $(d+1)r^2+dr-d^2=0$; at a stationary point of a quotient the value equals the quotient of the derivatives, so $\eta(r_d)=(4+2(1+d^{-2})r_d)/(4+4r_d)=\eta^*_d$, and $r_d<\sqrt d\le d/\sqrt{d-1}$. Since $r_d$ is the maximiser, $\eta^*_d\ge\eta(\sqrt d)=\dfrac{2d+4\sqrt d+1+1/d}{4\sqrt d(\sqrt d+1)}=\eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$. ∎
+The derivative of $\eta$ has the sign of $d^2-dr-(d+1)r^2$, so on $r\ge0$ it is positive before the root $r_d$ of $(d+1)r^2+dr-d^2=0$ and negative after it; at a stationary point of a quotient the value equals the quotient of the derivatives, so $\eta(r_d)=(4+2(1+d^{-2})r_d)/(4+4r_d)=\eta^*_d$, and $r_d<\sqrt d\le d/\sqrt{d-1}$. Since $r_d$ is the maximiser, $\eta^*_d\ge\eta(\sqrt d)=\dfrac{2d+4\sqrt d+1+1/d}{4\sqrt d(\sqrt d+1)}=\eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$. ∎
 
 ## 3. Proof of Theorem 2
 
