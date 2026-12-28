@@ -1,0 +1,10 @@
+d=3 (3,3) crociata: min +6.873e-12 mediana +5.619e-09 negativi 0/15
+d=3 (3,3) diretta : min -3.064e-01 mediana -1.772e-01 negativi 15/15
+d=3 (4,3) crociata: min -1.617e-02 mediana +2.732e-09 negativi 6/15
+d=3 (4,3) diretta : min -2.395e-01 mediana -4.146e-02 negativi 14/15
+d=3 (4,4) crociata: min -2.227e-04 mediana +5.303e-09 negativi 1/15
+d=3 (4,4) diretta : min -1.855e-01 mediana -1.687e-02 negativi 10/15
+d=3 (5,5) crociata: min +1.232e-09 mediana +1.343e-08 negativi 0/15
+d=3 (5,5) diretta : min +1.556e-02 mediana +5.811e-02 negativi 0/15
+d=3 (9,4) crociata: min +2.389e-09 mediana +6.716e-09 negativi 0/15
+d=3 (9,4) diretta : min +2.013e-04 mediana +6.883e-03 negativi 0/15

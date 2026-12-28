@@ -1,0 +1,31 @@
+E1  d n fast status cvxpy fast-eta0
+  3  3 0.788675137 AlmostSolved 0.788675131 +2.53e-09
+  3  4 0.788675135 AlmostSolved 0.788675135 +2.07e-11
+  3  5 0.788675135 AlmostSolved 0.788675135 +3.34e-11
+  3  6 0.788675135 AlmostSolved 0.788675135 +6.08e-11
+  3  7 0.788675135 AlmostSolved 0.788675135 +1.64e-10
+  3  8 0.788675135 AlmostSolved 0.788675135 +3.17e-10
+  3  9 0.788675135 AlmostSolved 0.788675135 +4.86e-10
+  3 10 0.788675135 AlmostSolved 0.788675135 +6.48e-10
+  3 11 0.788675135 AlmostSolved 0.788675135 +7.90e-10
+  3 12 0.788675136 AlmostSolved 0.788675135 +9.07e-10
+  4  4 0.750000000 AlmostSolved 0.750000000 -1.71e-11
+  4  5 0.750000000 AlmostSolved 0.750000009 +4.92e-11
+  4  6 0.750000000 AlmostSolved 0.750000000 +1.20e-10
+  4  7 0.750000000 AlmostSolved 0.750000025 +1.98e-10
+  4  8 0.750000000 AlmostSolved 0.750000033 +3.09e-10
+  4  9 0.750000000 AlmostSolved 0.750000042 +4.11e-10
+  4 10 0.750000000 AlmostSolved 0.750000049 +4.95e-10
+t=19s
+E2 d=3 (3, 4) n=400 min=0.7944675 p5=0.8006055 med=0.8143183 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=24s
+E2 d=3 (4, 4) n=400 min=0.7954980 p5=0.8055825 med=0.8198708 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=33s
+E2 d=3 (3, 5) n=400 min=0.7950276 p5=0.8027013 med=0.8178620 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=37s
+E2 d=3 (4, 5) n=400 min=0.7996913 p5=0.8094132 med=0.8255080 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=44s
+E2 d=3 (5, 5) n=400 min=0.8049758 p5=0.8121113 med=0.8298488 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=48s
+E2 d=3 (3, 6) n=400 min=0.7961641 p5=0.8048231 med=0.8202983 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=54s
+E2 d=3 (6, 6) n=400 min=0.8153767 p5=0.8229421 med=0.8400466 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=61s
+E2 d=3 (3, 9) n=300 min=0.8045566 p5=0.8121538 med=0.8266973 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=67s
+E2 d=3 (9, 9) n=200 min=0.8334230 p5=0.8387695 med=0.8566197 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=75s
+E5 d=4 (4, 5) n=100 min=0.7621456 p5=0.7679694 med=0.7786603 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=95s
+E5 d=4 (5, 5) n=100 min=0.7623895 p5=0.7711093 med=0.7866912 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=129s
+E5 d=4 (4, 8) n=100 min=0.7685495 p5=0.7709125 med=0.7866769 sotto=0 status_anomali=0 maxerrPOVM=1e-15 t=196s
