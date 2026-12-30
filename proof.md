@@ -8,9 +8,9 @@ Notation of Designolle, Farkas and Kaniewski [DFK]. A pair of POVMs is *compatib
 $$\eta^{\rm jm}(A,B)\ \ge\ \eta^*_d:=\frac{2d^2+(d^2+1)\,r_d}{2d^2(1+r_d)},\qquad r_d=\frac{d\,(\sqrt{4d+5}-1)}{2(d+1)} .$$
 Moreover $\eta^*_d\ \ge\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$.
 
-**Theorem 2.** Let $d\ge3$ and let $A_a=\alpha_a|\varphi_a\rangle\langle\varphi_a|$, $B_b=\beta_b|\psi_b\rangle\langle\psi_b|$ be rank-one POVMs with $|\langle\varphi_a|\psi_b\rangle|^2=1/d$ for all $a,b$. Then $\eta^{\rm jm}(A,B)=\eta_0(d)$. Example with $B$ not projective: $A$ the computational basis and $B_b=\frac dn|f_b\rangle\langle f_b|$, $f_b=d^{-1/2}(1,\omega^b,\dots,\omega^{(d-1)b})$, $\omega=e^{2\pi i/n}$, $b=0,\dots,n-1$, for any $n>d$.
+**Theorem 2.** Let $d\ge3$ and let $A_a=\alpha_a|\varphi_a\rangle\langle\varphi_a|$, $B_b=\beta_b|\psi_b\rangle\langle\psi_b|$ be rank-one POVMs with $|\langle\varphi_a|\psi_b\rangle|^2=1/d$ for all $a,b$. Then $\eta^{\rm jm}(A,B)=\eta_0(d)$. Example with $B$ not projective: $A$ the computational basis and $B_b=\frac dn|f_b\rangle\langle f_b|$, $f_b=d^{-1/2}(1,\omega^b,\dots,\omega^{(d-1)b})$, $\omega=e^{2\pi i/n}$, $b=0,\dots,n-1$, for any $n>d$. When one of the two POVMs is a basis, as in this example, the lower bound is a case of Proposition 3.
 
-**Theorem 3.** Let $d\ge3$, let $A=(P_a)_{a=1}^d$ be a rank-one projective measurement (an orthonormal basis) and let $B$ be any POVM on $\mathbb C^d$, with any number of outcomes and elements of any rank. Then $\eta^{\rm jm}(A,B)\ge\eta_0(d)$. The same holds when $A$ is any projective measurement and, more generally, when $A_a=\sum_kp_k\sum_i\pi_k(a|i)P^k_i$ with rank-one projective measurements $P^k$, probabilities $p_k$ and stochastic matrices $\pi_k$. By Theorem 2 the bound is attained in this class also when $B$ is not projective.
+**Proposition 3 (known: it follows from [KMP] and [DFK]; Section 4 adds explicit parents).** Let $d\ge3$, let $A=(P_a)_{a=1}^d$ be a rank-one projective measurement (an orthonormal basis) and let $B$ be any POVM on $\mathbb C^d$, with any number of outcomes and elements of any rank. Then $\eta^{\rm jm}(A,B)\ge\eta_0(d)$. The same holds when $A$ is any projective measurement and, more generally, when $A_a=\sum_kp_k\sum_i\pi_k(a|i)P^k_i$ with rank-one projective measurements $P^k$, probabilities $p_k$ and stochastic matrices $\pi_k$. By Theorem 2 the bound is attained in this class also when $B$ is not projective.
 
 **Corollary.** For every $d\ge3$: $\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}\ \le\ \chi^{\rm jm}(d)\ \le\ \eta_0(d)$, so $\chi^{\rm jm}(d)=\tfrac12+\tfrac1{2\sqrt d}+O(1/d)$. The lower bound $\eta^*_d$ exceeds the bound (50) of [DFK] for every $d\ge3$ (that bound is $\tfrac12+O(1/d)$).
 
@@ -20,13 +20,14 @@ Moreover $\eta^*_d\ \ge\ \eta_0(d)-\dfrac{\sqrt d-1}{4d\sqrt d}$.
 | 4 | 0.69208 | 0.72391 | 0.75000 |
 | 9 | 0.59669 | 0.65009 | 0.66667 |
 
-**Not proved here:** $\chi^{\rm jm}(d)=\eta_0(d)$. After Theorem 3 the open case is a pair in which neither measurement has the form of Theorem 3, for example two extremal rank-one POVMs that are not bases; for such pairs only Theorem 1 is proved. Section 6 gives a sufficient condition and the numerical evidence.
+**Not proved here:** $\chi^{\rm jm}(d)=\eta_0(d)$. By Proposition 3 the open case is a pair in which neither measurement has the form of Proposition 3, for example two extremal rank-one POVMs that are not bases; for such pairs only Theorem 1 is proved. Section 6 gives a sufficient condition and the numerical evidence.
 
 ## Earlier work
 
-- [DFK] define $\eta^{\rm jm}$, prove the bound (50) for all pairs, compute $\eta^{\rm jm}=\eta_0(d)$ for mutually unbiased bases, and conjecture that no pair of bases does worse. The parent (60)–(61) of [DFK] and their inequality (63) are used below.
-- [P111] proves that conjecture: $\eta^{\rm jm}\ge\eta_0(d)$ for every pair of orthonormal bases, $d\ge3$. Its noise parent is the average of two halves, and each half needs one of the two measurements to be a basis. It states that it has no general-POVM extension. Theorem 3 uses one half alone, with a one-sided mixture parent; this leaves the other measurement free.
-- The review of Physics Commons issue 6944 names a bound for general measurements as open. This note gives the sharp bound when one of the two measurements is projective (Theorem 3) and a bound that is not sharp for all pairs (Theorem 1).
+- [DFK] define $\eta^{\rm jm}$, prove the bound (50) for all pairs, compute $\eta^{\rm jm}=\eta_0(d)$ for mutually unbiased bases, and conjecture that no pair of bases does worse. For a mutually unbiased pair they give the parent (71) at the visibility (73) and the parent (74) of the inverted noise pair, for $d\ge3$. The parent (60)–(61) of [DFK] and their inequality (63) are used below.
+- [KMP], Theorem 1. Fix a basis. Let $C$ be a coherence matrix (positive semidefinite, unit diagonal), $C*X$ the entrywise product in that basis, and $P$ an observable that is diagonal in that basis. If $P$ is jointly measurable with $C*Q_0$ for one maximally coherent observable $Q_0$, then $P$ is jointly measurable with $C*Q$ for every observable $Q$. A basis mutually unbiased to the fixed one is maximally coherent. With the mutually unbiased case of [DFK] this gives Proposition 3 (Section 4). The reviewers of Physics Commons issue 12037 pointed this out; versions 1 and 2 of this note presented the statement as new.
+- [P111] proves that conjecture: $\eta^{\rm jm}\ge\eta_0(d)$ for every pair of orthonormal bases, $d\ge3$. Its noise parent is the average of two halves, and each half needs one of the two measurements to be a basis. It states that it has no general-POVM extension. The explicit parents of Section 4 use one half alone, with a one-sided mixture parent.
+- The review of Physics Commons issue 6944 names a bound for general measurements as open. What is new here is a bound for all pairs (Theorem 1); it is not sharp. When one of the two measurements is projective the sharp bound is known (Proposition 3).
 
 ## 1. Notation and building blocks
 
@@ -68,9 +69,15 @@ The derivative of $\eta$ has the sign of $d^2-dr-(d+1)r^2$, so on $r\ge0$ it is 
 
 *Example.* $\sum_b\frac dn|f_b\rangle\langle f_b|$ has entries $\frac1n\sum_b\omega^{(j-k)b}=\delta_{jk}$ because $|j-k|<n$; every $|\langle e_j|f_b\rangle|^2=1/d$. ∎
 
-## 4. Proof of Theorem 3
+## 4. Proposition 3: derivation from [KMP] and [DFK], and explicit parents
 
-Let $r=\sqrt d$ and $\gamma=1/(2\sqrt d(\sqrt d+1))$, so that $\gamma(\sqrt d+1)^2=\eta_0(d)$ and $\gamma(d-1)=1-\eta_0(d)$. Write $\Phi_A(X)=\sum_aP_aXP_a$ and put
+Let $A$ be a basis and $\Phi_A(X)=\sum_aP_aXP_a$ the diagonal part in that basis.
+
+*Derivation.* For real $c$ let $C_c$ be the matrix with ones on the diagonal and $c$ elsewhere. It is a coherence matrix for $-1/(d-1)\le c\le1$, and $C_c*X=cX+(1-c)\Phi_A(X)$. Put
+$$M_a=\frac{I-P_a}{d-1},\qquad N_b=\frac{d\,\Phi_A(B_b)-B_b}{d-1}=C_{-1/(d-1)}*B_b .$$
+Then $\eta_0A+(1-\eta_0)M$ is diagonal and $\eta_0B_b+(1-\eta_0)N_b=C_\kappa*B_b$ with $\kappa=(\eta_0d-1)/(d-1)\in(0,1)$. If $B$ is a basis mutually unbiased to $A$, then $\Phi_A(B_b)=I/d$ and $N_b=(I-B_b)/(d-1)$; for $d\ge3$ the pair $(M,N)$ is jointly measurable by [DFK] (74), and the pair $\eta_0A+(1-\eta_0)M$, $\eta_0B+(1-\eta_0)N$ is jointly measurable by [DFK] (71) and (73). Such a basis is maximally coherent: $\sum_b|\langle n|B_b|m\rangle|=1$ for $n\ne m$. By [KMP], Theorem 1, applied to $C_{-1/(d-1)}$ and to $C_\kappa$, both pairs are jointly measurable for every POVM $B$. Hence $\eta^{\rm jm}(A,B)\ge\eta_0(d)$. ∎
+
+*Explicit parents.* The following direct proof does not use [KMP] and gives both parents in closed form. Let $r=\sqrt d$ and $\gamma=1/(2\sqrt d(\sqrt d+1))$, so that $\gamma(\sqrt d+1)^2=\eta_0(d)$ and $\gamma(d-1)=1-\eta_0(d)$. Put
 $$G_{ab}=\gamma\,(I+rP_a)\,B_b\,(I+rP_a),\qquad H_{ab}=\frac{\gamma}{d-2}\sum_{\substack{k<l\\ k,l\ne a}}(P_k-P_l)\,B_b\,(P_k-P_l).$$
 Both are positive. $H$ is the map (4) of [P111] applied to $B_b$; for rank-one $B_b$, $G_{ab}$ is a multiple of $V_{ab}$ of Section 1.
 
@@ -94,7 +101,7 @@ Let $A$, $B$ be rank-one and $\gamma$ as in Section 4.
 
 **One-sided condition.** $\eta^{\rm jm}(A,B)\ge\eta_0(d)$ if there are positive operators $g_{ab}$, $z_{ab}$ with
 $$\sum_b\beta_bz_{ab}=\gamma(I-P_a),\qquad\sum_b\beta_bg_{ab}=\eta_0P_a+\gamma(I-P_a),\qquad\sum_a\alpha_a(g_{ab}-z_{ab})=\eta_0Q_b :$$
-then $G_{ab}=\alpha_a\beta_bg_{ab}$ and $H_{ab}=\alpha_a\beta_bz_{ab}$ are the two parents, and $A$ receives the inverted noise only. Theorem 3 is the case in which $g_{ab}$ and $z_{ab}$ are the linear images of $Q_b$ given in Section 4. Facts found numerically (semidefinite programs):
+then $G_{ab}=\alpha_a\beta_bg_{ab}$ and $H_{ab}=\alpha_a\beta_bz_{ab}$ are the two parents, and $A$ receives the inverted noise only. The explicit parents of Section 4 are the case in which $g_{ab}$ and $z_{ab}$ are linear images of $Q_b$. Facts found numerically (semidefinite programs):
 
 - The one-sided condition held, in both orders, in every pair tested: $d=3$, 80 pairs with 3 to 9 outcomes; $d=4$, 34 pairs with 4 to 8 outcomes. In 70 of these pairs neither POVM is a basis; there the largest visibility allowed by the condition exceeded $\eta_0(d)$ by at least $4\cdot10^{-3}$. It also held for a four-outcome flat POVM against a four-outcome POVM close to the computational basis ($d=3$), where the excess tends to zero.
 - If $A$ is not projective, linear maps that depend on $A$ only do not suffice: with $g_{ab}=\mathcal G_a(Q_b)$, $z_{ab}=\mathcal Z_a(Q_b)$, each map a sum of a completely positive and a completely copositive map, the best visibility for twelve random four-outcome POVMs in $d=3$ was between 0.780 and 0.786, below $\eta_0(3)=0.78868$. This indicates that in the open case the two parents cannot be linear in $Q_b$ with coefficients fixed by $A$ alone.
@@ -105,5 +112,6 @@ then $G_{ab}=\alpha_a\beta_bg_{ab}$ and $H_{ab}=\alpha_a\beta_bz_{ab}$ are the t
 
 ## References
 
-- [DFK] S. Designolle, M. Farkas, J. Kaniewski, *Incompatibility robustness of quantum measurements: a unified framework*, New J. Phys. 21, 113053 (2019), arXiv:1906.00448. Sections II D, III D–G and IV; Eqs. (44)–(50), (58)–(64), (75).
+- [DFK] S. Designolle, M. Farkas, J. Kaniewski, *Incompatibility robustness of quantum measurements: a unified framework*, New J. Phys. 21, 113053 (2019), arXiv:1906.00448. Sections II D, III D–G and IV; Eqs. (44)–(50), (58)–(64), (70)–(75).
+- [KMP] J. Kiukas, D. McNulty, J.-P. Pellonpää, *Amount of quantum coherence needed for measurement incompatibility*, Phys. Rev. A 105, 012205 (2022), arXiv:2011.07239. Sections II and III: coherence matrices, incoherent and maximally coherent observables, Definition 1, Theorem 1. The proof of Theorem 1 (their Appendix C) was not read.
 - [P111] *Mutually unbiased bases minimize visibility under jointly measurable noise*, repository `mxym/math`, pull request 111 (18 November 2026), file `research/jointly-measurable-noise-basis-pairs/PROOF.md`.

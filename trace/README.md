@@ -32,3 +32,7 @@ Same session and same format, 28 December 2026, 11:16 UTC to 12:17 UTC: the seco
 - The contributor's input is at n = 1 (resume the sharp bound). One sub-agent on Claude Opus 5.6 extended the exact verifier from the specification; its brief is at n = 50 and its report at n = 90.
 - Removed, with a note: the output of the reading of the proof file of `mxym/math` pull request 111 and of two of the session's own commands caught by the same rule; one output with the contributor's memory files; two outputs showing files of another project of the contributor. Names, paths and identifiers are replaced as in the first file. Reasoning blocks are dropped as in the first file.
 - What it covers: semidefinite programs with structural restrictions on the two parents (n = 13 to 22); the one-sided condition and the failure of linear maps that depend on one POVM only (n = 19 to 26); attempts at an explicit construction when neither POVM is projective (n = 27 to 36); Theorem 3, its floating-point check, the specification of V10–V12 and the sub-agent (n = 37 to 56, n = 90); the second version of the note, the batches of Section 6 and the package (n = 57 to 108).
+
+## Version 3
+
+The revision of 30 December 2026 (version 3: after the review, the case of one projective measurement is presented as a consequence of earlier work) was written in a later session. It changed the text only and has no trace here.
