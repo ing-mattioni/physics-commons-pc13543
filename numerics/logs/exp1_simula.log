@@ -1,0 +1,13 @@
+controllo: base d=3 t=1.000000 (optimal), tetraedro t=0.888889 (optimal)
+rango2 d3 n3 0 seme=[20261231, 20, 0] t=0.961550 (optimal) -> NON e' miscela di basi
+rango2 d3 n3 1 seme=[20261231, 20, 1] t=0.973880 (optimal) -> NON e' miscela di basi
+rango2 d3 n3 2 seme=[20261231, 20, 2] t=0.991266 (optimal) -> NON e' miscela di basi
+rango2 d3 n3 3 seme=[20261231, 20, 3] t=0.932050 (optimal) -> NON e' miscela di basi
+rango2 d3 n3 4 seme=[20261231, 20, 4] t=0.944061 (optimal) -> NON e' miscela di basi
+rango2 d3 n3 5 seme=[20261231, 20, 5] t=0.992004 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 0 seme=[20261231, 21, 0] t=0.971243 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 1 seme=[20261231, 21, 1] t=0.988107 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 2 seme=[20261231, 21, 2] t=0.977708 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 3 seme=[20261231, 21, 3] t=0.991348 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 4 seme=[20261231, 21, 4] t=0.985503 (optimal) -> NON e' miscela di basi
+rango2 d3 n4 5 seme=[20261231, 21, 5] t=0.980890 (optimal) -> NON e' miscela di basi

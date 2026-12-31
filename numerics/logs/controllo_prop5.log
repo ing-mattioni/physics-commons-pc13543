@@ -1,0 +1,26 @@
+seed 20261231
+
+d=3, r=1.302776: eta_r=0.785596, rho_r=0.077469, bound (eta_r-rho_r)/(1-rho_r)=0.767592, eta0=0.788675
+| pair | nA | nB | t | s | certified eta_r/s | eta^jm(A,B) | difference | min eig GG, HH | identities | solver residual | status |
+| 0 | 3 | 4 | 0.999699 | 1.000023 | 0.785578 | 0.818910 | +0.033332 | -7.9e-12 | 2.1e-14 | 2.8e-13 | optimal_inaccurate/optimal_inaccurate |
+| 1 | 5 | 6 | 1.000000 | 1.000000 | 0.785596 | 0.826414 | +0.040818 | -3.5e-14 | 1.9e-15 | 2.3e-14 | optimal/optimal_inaccurate |
+| 2 | 4 | 4 | 1.000000 | 1.000000 | 0.785596 | 0.811565 | +0.025968 | -5.8e-14 | 5.6e-16 | 1.2e-15 | optimal/optimal_inaccurate |
+| 3 | 6 | 4 | 1.000000 | 1.000000 | 0.785596 | 0.833885 | +0.048288 | -2.5e-14 | 1.1e-15 | 1.4e-14 | optimal/optimal_inaccurate |
+| 4 | 5 | 3 | 0.979646 | 1.001610 | 0.784334 | 0.808045 | +0.023711 | -2.9e-12 | 2.1e-13 | 2.7e-12 | optimal_inaccurate/optimal_inaccurate |
+| 5 | 5 | 6 | 1.000000 | 1.000000 | 0.785596 | 0.823784 | +0.038188 | -2.0e-14 | 3.6e-15 | 4.3e-14 | optimal/optimal_inaccurate |
+| 6 | 3 | 4 | 0.949770 | 1.004097 | 0.782391 | 0.812973 | +0.030582 | +2.1e-11 | 1.7e-11 | 2.1e-10 | optimal_inaccurate/optimal_inaccurate |
+| 7 | 6 | 5 | 1.000000 | 1.000000 | 0.785596 | 0.831916 | +0.046320 | -9.5e-15 | 7.2e-16 | 9.6e-15 | optimal/optimal_inaccurate |
+| 8 | 3 | 3 | 0.910949 | 1.007573 | 0.779692 | 0.838352 | +0.058660 | +2.2e-10 | 1.4e-14 | 1.6e-13 | optimal_inaccurate/optimal_inaccurate |
+| 9 | 5 | 4 | 0.999357 | 1.000050 | 0.785557 | 0.838633 | +0.053075 | +7.0e-11 | 7.7e-15 | 9.9e-14 | optimal_inaccurate/optimal_inaccurate |
+t: min 0.910949, median 0.999850, max 1.000000; certified: min 0.779692, median 0.785587, max 0.785596
+pairs violating positivity, an identity or certified <= eta^jm (tolerance 1e-7): 0 of 10
+
+d=4, r=1.400000: eta_r=0.744863, rho_r=0.083904, bound (eta_r-rho_r)/(1-rho_r)=0.721495, eta0=0.750000
+| pair | nA | nB | t | s | certified eta_r/s | eta^jm(A,B) | difference | min eig GG, HH | identities | solver residual | status |
+| 0 | 5 | 6 | 1.000000 | 1.000000 | 0.744863 | 0.789938 | +0.045075 | -1.2e-10 | 1.2e-09 | 1.5e-08 | optimal_inaccurate/optimal_inaccurate |
+| 1 | 6 | 6 | 1.000000 | 1.000000 | 0.744863 | 0.799078 | +0.054215 | -2.7e-12 | 8.3e-14 | 9.9e-13 | optimal_inaccurate/optimal_inaccurate |
+| 2 | 6 | 5 | 1.000000 | 1.000000 | 0.744863 | 0.765660 | +0.020797 | -6.1e-12 | 1.9e-11 | 2.3e-10 | optimal_inaccurate/optimal_inaccurate |
+| 3 | 4 | 6 | 0.998827 | 1.000099 | 0.744790 | 0.786536 | +0.041747 | -8.4e-12 | 3.7e-10 | 4.4e-09 | optimal_inaccurate/optimal_inaccurate |
+| 4 | 5 | 6 | 1.000000 | 1.000000 | 0.744863 | 0.780245 | +0.035382 | -5.9e-10 | 9.5e-15 | 1.1e-13 | optimal_inaccurate/optimal_inaccurate |
+t: min 0.998827, median 1.000000, max 1.000000; certified: min 0.744790, median 0.744863, max 0.744863
+pairs violating positivity, an identity or certified <= eta^jm (tolerance 1e-7): 0 of 5

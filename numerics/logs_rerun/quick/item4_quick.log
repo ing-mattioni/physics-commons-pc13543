@@ -1,0 +1,42 @@
+random d=3 (3, 4) n=25 min=0.8023562 p5=0.8044009 med=0.8167428 below=0 bad_status=0
+random d=3 (4, 4) n=25 min=0.7983473 p5=0.8011642 med=0.8230977 below=0 bad_status=0
+random d=3 (3, 5) n=25 min=0.7950276 p5=0.8037440 med=0.8185084 below=0 bad_status=0
+random d=3 (4, 5) n=25 min=0.8074266 p5=0.8160622 med=0.8267820 below=0 bad_status=0
+random d=3 (5, 5) n=25 min=0.8107441 p5=0.8121872 med=0.8286448 below=0 bad_status=0
+random d=3 (3, 6) n=25 min=0.7993826 p5=0.8024107 med=0.8227897 below=0 bad_status=0
+random d=3 (6, 6) n=25 min=0.8212784 p5=0.8270899 med=0.8382743 below=0 bad_status=0
+random d=3 (3, 9) n=25 min=0.8119088 p5=0.8129714 med=0.8318770 below=0 bad_status=0
+random d=3 (9, 9) n=25 min=0.8348016 p5=0.8443134 med=0.8585804 below=0 bad_status=0
+random d=4 (4, 5) n=25 min=0.7675552 p5=0.7690218 med=0.7804525 below=0 bad_status=0
+random d=4 (5, 5) n=25 min=0.7690567 p5=0.7705197 med=0.7870236 below=0 bad_status=0
+random d=4 (4, 8) n=25 min=0.7691590 p5=0.7717616 med=0.7890121 below=0 bad_status=0
+L-BFGS (3, 3) casuale0 eta-eta0=+1.01e-08
+L-BFGS (3, 3) casuale1 eta-eta0=+6.85e-09
+L-BFGS (3, 3) casuale2 eta-eta0=+3.36e-09
+L-BFGS (3, 3) casuale3 eta-eta0=+2.53e-09
+L-BFGS (3, 3) casuale4 eta-eta0=+2.78e-09
+L-BFGS (3, 3) casuale5 eta-eta0=+8.31e-09
+L-BFGS (3, 4) casuale0 eta-eta0=+2.43e-09
+L-BFGS (3, 4) casuale1 eta-eta0=+3.21e-09
+L-BFGS (3, 4) casuale2 eta-eta0=+5.88e-09
+L-BFGS (3, 4) casuale3 eta-eta0=+3.10e-10
+L-BFGS (3, 4) casuale4 eta-eta0=+7.84e-09
+L-BFGS (3, 4) casuale5 eta-eta0=+4.55e-09
+L-BFGS (4, 4) casuale0 eta-eta0=+1.71e-09
+L-BFGS (4, 4) casuale1 eta-eta0=+1.84e-08
+L-BFGS (4, 4) casuale2 eta-eta0=+3.34e-09
+L-BFGS (4, 4) casuale3 eta-eta0=+4.72e-10
+L-BFGS (4, 4) casuale4 eta-eta0=+2.56e-09
+L-BFGS (4, 4) casuale5 eta-eta0=+2.13e-09
+L-BFGS (4, 5) casuale0 eta-eta0=+1.46e-08
+L-BFGS (4, 5) casuale1 eta-eta0=+7.69e-09
+L-BFGS (4, 5) casuale2 eta-eta0=+1.84e-09
+L-BFGS (4, 5) casuale3 eta-eta0=+2.01e-08
+L-BFGS (4, 5) casuale4 eta-eta0=+1.22e-08
+L-BFGS (4, 5) casuale5 eta-eta0=+3.90e-08
+L-BFGS (5, 5) casuale0 eta-eta0=+5.55e-09
+L-BFGS (5, 5) casuale1 eta-eta0=+1.19e-09
+L-BFGS (5, 5) casuale2 eta-eta0=+7.91e-09
+L-BFGS (5, 5) casuale3 eta-eta0=+8.14e-09
+L-BFGS (5, 5) casuale4 eta-eta0=+4.63e-08
+L-BFGS (5, 5) casuale5 eta-eta0=+3.15e-08

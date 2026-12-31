@@ -1,0 +1,18 @@
+Section 6 rerun, quick mode; Python 3.12.16, Windows, 12 logical processors
+packages: cvxpy 1.10.0, clarabel 0.11.1, numpy 2.6.0, scipy 1.18.1, scs 3.4.0
+PASS  1a   one-sided condition, both orders: d=3 14 pairs (3-6 outcomes), d=4 9 pairs (4-8 outcomes), min excess over eta0 +1.76e-10
+           note: 4 pairs with excess below 1e-6 (equality within solver accuracy); 5 of 46 values 'optimal_inaccurate'; max |new - saved| 0.0e+00 on 23 pairs
+           note: 0 of these pairs repeat an earlier one (fixed unbiased pairs), so 23 are distinct; 2 generated pairs with nA*nB > 40 were left out by the script
+PASS  1b   neither POVM a basis: 12 pairs, min excess +1.207e-02 (claimed >= 4e-3)
+PASS  1c   POVM close to the basis: excess > 0 for 6 angles, smallest +8.82e-06 at theta=0.02, largest +6.51e-03 at theta=0.6
+           note: max |new - saved| 0.0e+00
+PASS  2    linear maps: 2 POVMs, best visibility 0.781559 to 0.785287, below eta0(3) = 0.788675 (claimed 0.780 to 0.786, three decimals)
+           note: 2 of 2 values 'optimal_inaccurate'; max |new - saved| 0.0e+00
+PASS  3    symmetric noise pair compatible: 9 pairs, 0 negative, min margin +3.784e-03
+PASS  4a   eta^jm of random pairs: 300 pairs, 0 below eta0, min excess +6.35e-03, 0 solver failures
+PASS  4b   local minimisation (L-BFGS): 6/6/6/6/6 starting points per shape, end points within +3.1e-10 .. +4.6e-08 of eta0(3) (claimed 5e-8)
+           note: max |c_ab^2 - 1/3| over the L-BFGS end points: 9.1e-04 (outcomes of weight > 1e-3), 2.3e-03 (all outcomes)
+           note: max |c_ab^2 - 1/3| in the pair of lowest eta^jm of each shape: (3, 3) 4.3e-06, (3, 4) 3.6e-05, (4, 4) 3.0e-05, (4, 5) 1.0e-04, (5, 5) 7.7e-05
+log lines identical to the saved ones: step10 6/6, step5 0/3, step7_d3 9/9, step7_d4 7/7, step8_d3 4/5, step9_d3 6/7, step9_d4 3/4
+runtimes (s): step7_mezzo_schema_d3 73, step7_mezzo_schema_d4 140, step8_mappe_lineari_d3 166, step9_non_proiettive_d3 139, step9_non_proiettive_d4 124, step10_vicino_imparziale 58, step5_rumore_DFK 49, item4 random pairs 87, item4 minimisation 27; total 320
+ALL PASS

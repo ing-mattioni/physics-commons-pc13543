@@ -1,0 +1,36 @@
+s7d4: 36 programs, 460 s
+    CLARABEL optimal             25 programs, largest constraint violation 6.0e-09
+    CLARABEL optimal_inaccurate   8 programs, largest constraint violation 6.5e-07
+    SCS      optimal              3 programs, largest constraint violation 1.4e-07
+    program 20 solved by SCS after a Clarabel failure: value 0.7853544, violation 2.1e-08
+    program 24 solved by SCS after a Clarabel failure: value 0.7705587, violation 1.4e-07
+    program 27 solved by SCS after a Clarabel failure: value 0.7599634, violation 2.9e-08
+s7d3: 80 programs, 280 s
+    CLARABEL optimal             79 programs, largest constraint violation 2.3e-09
+    CLARABEL optimal_inaccurate   1 programs, largest constraint violation 1.4e-08
+s9d4: 32 programs, 671 s
+    CLARABEL optimal             15 programs, largest constraint violation 1.2e-09
+    CLARABEL optimal_inaccurate  13 programs, largest constraint violation 6.7e-06
+    SCS      optimal              4 programs, largest constraint violation 9.5e-08
+    program 2 solved by SCS after a Clarabel failure: value 0.7706449, violation 4.5e-09
+    program 11 solved by SCS after a Clarabel failure: value 0.7749763, violation 6.9e-10
+    program 29 solved by SCS after a Clarabel failure: value 0.7614806, violation 9.5e-08
+    program 30 solved by SCS after a Clarabel failure: value 0.7823522, violation 6.8e-09
+s9d3: 80 programs, 692 s
+    CLARABEL optimal             60 programs, largest constraint violation 9.3e-09
+    CLARABEL optimal_inaccurate  13 programs, largest constraint violation 1.4e-06
+    SCS      optimal              7 programs, largest constraint violation 1.0e-07
+    program 0 solved by SCS after a Clarabel failure: value 0.8038579, violation 3.7e-09
+    program 1 solved by SCS after a Clarabel failure: value 0.8068657, violation 1.0e-07
+    program 5 solved by SCS after a Clarabel failure: value 0.8269038, violation 1.6e-08
+    program 12 solved by SCS after a Clarabel failure: value 0.8113344, violation 2.9e-09
+    program 15 solved by SCS after a Clarabel failure: value 0.8377942, violation 2.6e-09
+    program 39 solved by SCS after a Clarabel failure: value 0.8224906, violation 5.0e-08
+    program 64 solved by SCS after a Clarabel failure: value 0.8216785, violation 4.9e-08
+s5: 210 programs, 660 s
+    CLARABEL optimal            208 programs, largest constraint violation 4.3e-10
+    CLARABEL optimal_inaccurate   2 programs, largest constraint violation 2.0e-10
+s10: 18 programs, 59 s
+    CLARABEL optimal             12 programs, largest constraint violation 1.6e-09
+    CLARABEL optimal_inaccurate   6 programs, largest constraint violation 1.9e-08
+s8: stopped before the end, no result from this script

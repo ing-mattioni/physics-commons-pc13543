@@ -1,0 +1,4 @@
+coppia  0 forma (5,7) asimmetria 0.6: lato A 0.771851 (+2.19e-02) optimal_inaccurate | lato B 0.768872 (+1.89e-02) optimal
+coppia  1 forma (6,6) asimmetria 0.6: lato A 0.770645 (+2.06e-02) optimal | lato B 0.766339 (+1.63e-02) optimal
+coppia  2 forma (5,5) asimmetria 0.6: lato A 0.763751 (+1.38e-02) optimal | lato B 0.763773 (+1.38e-02) optimal_inaccurate
+d=4: 3 coppie, scarto minimo da eta0: +1.375e-02

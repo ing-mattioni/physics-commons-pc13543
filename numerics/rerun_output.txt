@@ -1,0 +1,21 @@
+Section 6 rerun, full mode; Python 3.12.16, Windows, 12 logical processors
+packages: cvxpy 1.10.0, clarabel 0.11.1, numpy 2.6.0, scipy 1.18.1, scs 3.4.0
+PASS  1a   one-sided condition, both orders: d=3 80 pairs (3-9 outcomes), d=4 34 pairs (4-8 outcomes), min excess over eta0 +1.76e-10
+           note: 16 pairs with excess below 1e-6 (equality within solver accuracy); 35 of 228 values 'optimal_inaccurate'; max |new - saved| 0.0e+00 on 114 pairs
+           note: 9 of these pairs repeat an earlier one (fixed unbiased pairs), so 105 are distinct; 10 generated pairs with nA*nB > 40 were left out by the script
+PASS  1b   neither POVM a basis: 70 pairs, min excess +4.274e-03 (claimed >= 4e-3)
+PASS  1c   POVM close to the basis: excess > 0 for 6 angles, smallest +8.82e-06 at theta=0.02, largest +6.51e-03 at theta=0.6
+           note: max |new - saved| 0.0e+00
+PASS  2    linear maps: 12 POVMs, best visibility 0.779622 to 0.786040, below eta0(3) = 0.788675 (claimed 0.780 to 0.786, three decimals)
+           note: 12 of 12 values 'optimal_inaccurate'; max |new - saved| 0.0e+00
+PASS  3    symmetric noise pair compatible: 210 pairs, 0 negative, min margin +6.603e-05
+           note: max |new - saved| 0.0e+00 (minimum and median of each of the ten shapes)
+PASS  4a   eta^jm of random pairs: 3600 pairs, 0 below eta0, min excess +5.79e-03, 0 solver failures
+           note: max |new - saved| 0.0e+00 (minimum, 5% quantile and median of each of the twelve shapes)
+PASS  4b   local minimisation (L-BFGS): 24/32/32/32/32 starting points per shape, end points within +5.5e-11 .. +4.6e-08 of eta0(3) (claimed 5e-8)
+           note: max |c_ab^2 - 1/3| over the L-BFGS end points: 9.8e-04 (outcomes of weight > 1e-3), 2.3e-03 (all outcomes)
+           note: max |c_ab^2 - 1/3| in the pair of lowest eta^jm of each shape: (3, 3) 1.3e-06, (3, 4) 1.4e-05, (4, 4) 2.9e-06, (4, 5) 4.1e-05, (5, 5) 1.4e-05
+           note: derivative-free runs from scratch (capped number of evaluations, not in the claim): worst end point per shape (3, 3) +3.3e-09, (3, 4) +6.5e-09, (4, 4) +4.2e-07, (4, 5) +8.9e-07, (5, 5) +1.8e-03
+log lines identical to the saved ones: step10 6/6, step2 31/31, step3 25/25, step4 38/38, step5 10/10, step7_d3 41/41, step7_d4 19/19, step8_d3 15/15, step9_d3 41/41, step9_d4 17/17
+runtimes (s): step7_mezzo_schema_d3 512, step7_mezzo_schema_d4 788, step8_mappe_lineari_d3 1263, step9_non_proiettive_d3 1222, step9_non_proiettive_d4 1348, step10_vicino_imparziale 94, step5_rumore_DFK 1673, step2_e1_e2_e5 771, step3_e3_e4 2498, step4_finale 202; total 6038
+ALL PASS

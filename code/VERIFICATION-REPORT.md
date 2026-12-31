@@ -1,26 +1,30 @@
-# Verifier report: checks V10, V11, V12
+# Verifier report: checks V13–V18
 
-**Result.** `98_utility/verify.py` ends with `checks counted: 11630` and `RESULT: ALL PASS` (exit status 0). No identity of V10 or V11 failed. The full output is in `check_output.txt`.
+**Result.** `98_utility/verify.py` ends with `checks counted: 19294` and `RESULT: ALL PASS`. No identity of the note failed. The full output is in `check_output.txt`. The V1–V12 lines are the same as in the previous output.
 
 | Check | Count | Content |
 |---|---|---|
-| V1–V9 | 9659 | unchanged |
-| V10 | 1504 | 1168 validity, rank and Hermiticity checks; 336 matrix identities (i)–(vi) |
-| V11 | 373 | 313 validity checks; 60 matrix identities |
-| V12 | 94 | V12a 72, V12b 18, V12c 4 |
+| V1–V12 | 11630 | unchanged |
+| V13 | 749 | Lemma 3 |
+| V14 | 1336 | Proposition 4 on C^d |
+| V15 | 1823 | Proposition 5: (a) 936, (b) 93, (c) 794 |
+| V16 | 667 | negative controls: V16a 63, V16b 64, V16c 540 |
+| V17 | 915 | map T and Lemma 4 |
+| V18 | 2174 | Proposition 6, with its negative control (12) |
 
 **Instances.**
-- V10: d = 3, 4, 5, 6, four instances each (no reduction for d = 6). B pools two or three exact rank-one POVMs, with n_B = 2 and n_B > d in every dimension. Exact ranks of all B_b are printed, and every rank from 1 to d occurs in each dimension.
-- V11: five mixtures of two bases (d = 3, 3, 4, 5, 6; n_A = 2, 5, 3, 6, 4) and two coarse-grainings with p = (1, 0): d = 4 in blocks 2+1+1, d = 5 in blocks 3+2. In these two, A_a is checked to be a projector of the expected rank.
-- V12a runs on all V10 instances, V12b on the first instance of each dimension, V12c on four POVMs in d = 3.
-- V10–V12 use their own generator with seed 13544, so the V1–V9 instances do not change.
+- V13: three for each k = 3, 4, 5, 6, N from 3 to 7; at least one per k has an empty group (E_a = 0).
+- V14: fifteen cases, d = 2–5, k = 3–6, with k < d, k = d and k > d; A is never projective. One case is a two-outcome POVM with a zero element added.
+- V15(a), the first line of V17 and V18(iv) run on the 18 pairs of V1–V6.
+- V17, V18(i): two instances for each d = 3, 4, 5. V18(ii): Hesse SIC-POVM and four mutually unbiased bases, two POVMs B each.
+- V13–V14 use a generator with seed 13545, V17–V18 one with seed 13546.
 
-**Positivity.** No eigenvalues are computed. G_ab and H_ab are built as sums of K B_b K† with K Hermitian (I + rP_a or P_k − P_l) and coefficients ≥ 0; γ > 0 is checked exactly. For each B_b the program keeps its list of terms and checks that every weight is positive, that every term is a rank-one projector, that the terms sum to B_b, and that the B_b sum to I. In V11, p_k ≥ 0 and π_k(a|i) ≥ 0 are checked too.
+**Positivity.** By form, as in V10. In V14, G and H are checked to be compressions of the positive operators of Lemma 3. In V17, T(M'_a, N'_b) is checked to be a positive sum of operators D with D² = (1−c²)D. In V18(i) the positivity of N'_b is a hypothesis of the proposition and is not checked.
 
-**Reproducibility.** Two runs gave identical output. All V1–V9 lines, the table included, are the same as in `2026-12-28_verifica_v01/check_output.txt`; only the total count differs. Run time: 61 s and 72 s in the two runs (38 s for the previous version).
+**Controls.** Without the μ-term the row identity of V14 fails exactly for the A_a that are not projectors. A change of r is invisible for A_a = 0, so V16a skips that element.
 
-**Test of the verifier.** On scratch copies restricted to the new checks (d = 3, 4), nine deliberate corruptions were each reported as FAIL with exit status 1: η0, d − 2, r in G, the pairs k < l, a negative weight, a non-stochastic π, and each control made inert.
+**Test of the verifier.** On scratch copies restricted to small instances, fourteen deliberate corruptions of V13–V18 (η₀(k), k−2, μ_b, the μ-terms, a non-projector E_a, a sign in T, the constant of Lemma 4, N'_b, a wrong SIC phase, a wrong weight, f_d, ρ_r) were each reported as FAIL.
 
-**Remarks.**
-- V12c uses the formula of the task, with no factor α_a on H_ab. By hand (confirmed exactly in a separate scratch run on three POVMs, not in `verify.py`), Σ_b H_ab − γα_a(I − P_a) = γ(d−1)(1−α_a)/(d−2) · I, so (ii) fails exactly for the outcomes with α_a ≠ 1. With an extra factor α_a on H_ab it also fails exactly when α_a ≠ 1 (by hand only).
-- Nothing in the specification had to be changed or left out.
+**Run time.** 308 s of processor time in one run; 10 to 16 minutes elapsed, on a computer busy with other calculations. Three complete runs gave the same output, apart from the wording of one label changed before the last.
+
+**Wording of the note.** While implementing the checks the checker raised wording points in a draft of the note, none affecting an identity: the open case must refer to condition (a) of Proposition 6 with u ≥ √d (with a smaller u the condition can hold and give less than η₀(d)); whether (a) holds for random POVMs depends on the number of outcomes; for a projective measurement with fewer than d outcomes the sharp bound is the one of Proposition 4; a complete set of mutually unbiased bases is already covered by Proposition 3 at η₀(d); one sentence of Section 6 of version 3 on parents linear in B was not true in general. All were corrected in the note before publication.

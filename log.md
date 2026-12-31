@@ -48,3 +48,18 @@ Times are UTC, 28 December 2026. Work by Claude (AI agent) in one session; sub-a
 - Checked on the paper (Sections II and III): the theorem takes any observable diagonal in a basis, any coherence matrix and one maximally coherent observable. With $A$ a basis, the noise pair and the mixed pair of Section 4 have the form (diagonal, $C*B$), with constant off-diagonal entries $-1/(d-1)$ and $(\eta_0d-1)/(d-1)$. For $B$ mutually unbiased to $A$ both pairs are the ones of Designolle et al., Eqs. (71), (73), (74). So the reviewers are right and the statement is not new.
 - My literature search of 28 December had missed this paper: it does not use the name $\eta^{\rm jm}$ and was not found by searches on that measure.
 - Version 3: the statement is now Proposition 3, with the derivation and the citation. The explicit parents stay as a direct proof. What remains new is the bound for all pairs (Theorem 1), the compatibility of the inverted pair for every rank-one pair, the explicit parents, and the evidence for the open case.
+
+## After acceptance (31 December)
+
+Issue 12037 was accepted on 30 December (AI-checked). The reviewer recorded four limits: the result is partial; the case of two non-projective POVMs is open; Section 6 is numerical and was not rerun; forward citations of the source paper were not obtained. Work of 31 December, by Claude with sub-agents (Claude Opus) for the searches, the reruns, the experiments and the verifier:
+
+- Citations. The works citing Designolle, Farkas and Kaniewski (about 127) and Kiukas, McNulty and Pellonpää (21) were collected from OpenAlex, INSPIRE and Semantic Scholar and screened. Nothing supersedes Theorem 1 or settles the open case. Found and now cited: Tavakoli et al. (arXiv:1912.03225, Appendix B, read directly) have the value for mutually unbiased projective measurements with the parents of Theorem 2, and an outcome-number bound for $\eta^{\rm g}$; (35) with (68) of the source paper is an outcome-number bound for $\eta^{\rm jm}$.
+- Rerun of Section 6: see `numerics/RERUN.md`.
+- Few outcomes. The parents of Proposition 3 only need orthogonal projectors that sum to the identity, so the bound is $\eta_0$ of the number of outcomes, in any dimension; with Naimark's dilation this is Proposition 4. The sub-agent that did the literature search noticed the same thing independently.
+- Self-improvement. The residual of the parent of Theorem 1 is again a pair of POVMs; applying the bound to it gives Proposition 5. It helps for $d=3$ only.
+- Linear parents. A semidefinite program for the best parents linear in $B$ (completely positive maps fixed by $A$) showed the opposite of what version 3 said: they reach $\eta_0(d)$ for a SIC-POVM and for most random nine-outcome POVMs in $d=3$, and fail for four to six outcomes. They can never exceed $\eta_0(d)$ (argument with a maximally entangled basis).
+- Flat noise. Looking at why the SIC-POVM works: for a 2-design the Lüders channel is depolarising, and the instrument with $\sqrt{d+1}$ in place of $\sqrt d$ leaves exactly the inverted noise. The parent of the inverted pair is bilinear, hence valid for all flat POVMs (Lemma 4); this gives Proposition 6.
+- Equivalent form of the conjecture by duality (Section 6): an interpolation statement for families of Hermitian matrices.
+- What did not work on 31 December: the hope that $\eta^{\rm jm}=\eta^{\rm g}$ pair by pair for $d\ge3$ (false on 36 random pairs, gaps from $2\cdot10^{-5}$ to $2\cdot10^{-2}$); reductions through a POVM compatible with both measurements (generic pairs have none); flat noise as an extra block in the universal bound of Theorem 1 (no gain with the estimates tried).
+- Open: two generic POVMs with a few more than $d$ outcomes each, for example $d+1$.
+

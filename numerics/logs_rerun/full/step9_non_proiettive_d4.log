@@ -1,0 +1,17 @@
+coppia  0 forma (5,7) asimmetria 0.6: lato A 0.771851 (+2.19e-02) optimal_inaccurate | lato B 0.768872 (+1.89e-02) optimal
+coppia  1 forma (6,6) asimmetria 0.6: lato A 0.770645 (+2.06e-02) optimal | lato B 0.766339 (+1.63e-02) optimal
+coppia  2 forma (5,5) asimmetria 0.6: lato A 0.763751 (+1.38e-02) optimal | lato B 0.763773 (+1.38e-02) optimal_inaccurate
+coppia  3 forma (7,5) asimmetria 0.0: lato A 0.787997 (+3.80e-02) optimal | lato B 0.789349 (+3.93e-02) optimal
+coppia  4 forma (6,7) asimmetria 0.0: lato A 0.777882 (+2.79e-02) optimal | lato B 0.776091 (+2.61e-02) optimal
+coppia  5 forma (7,6) asimmetria 0.6: lato A 0.773393 (+2.34e-02) optimal_inaccurate | lato B 0.774976 (+2.50e-02) optimal
+coppia  6 forma (7,5) asimmetria 0.0: lato A 0.773883 (+2.39e-02) optimal_inaccurate | lato B 0.777121 (+2.71e-02) optimal
+coppia  7 forma (5,6) asimmetria 0.0: lato A 0.794692 (+4.47e-02) optimal | lato B 0.793229 (+4.32e-02) optimal_inaccurate
+coppia  8 forma (6,5) asimmetria 1.3: lato A 0.776836 (+2.68e-02) optimal | lato B 0.777808 (+2.78e-02) optimal_inaccurate
+coppia  9 forma (6,6) asimmetria 1.3: lato A 0.770509 (+2.05e-02) optimal | lato B 0.769919 (+1.99e-02) optimal_inaccurate
+coppia 10 forma (5,5) asimmetria 0.6: lato A 0.776396 (+2.64e-02) optimal_inaccurate | lato B 0.777147 (+2.71e-02) optimal
+coppia 11 forma (6,5) asimmetria 0.0: lato A 0.781333 (+3.13e-02) optimal_inaccurate | lato B 0.779882 (+2.99e-02) optimal_inaccurate
+coppia 12 forma (5,6) asimmetria 0.0: lato A 0.775093 (+2.51e-02) optimal_inaccurate | lato B 0.773592 (+2.36e-02) optimal_inaccurate
+coppia 13 forma (5,5) asimmetria 0.6: lato A 0.781143 (+3.11e-02) optimal_inaccurate | lato B 0.781722 (+3.17e-02) optimal
+coppia 14 forma (5,5) asimmetria 0.6: lato A 0.761428 (+1.14e-02) optimal | lato B 0.761481 (+1.15e-02) optimal
+coppia 15 forma (5,5) asimmetria 1.3: lato A 0.782352 (+3.24e-02) optimal | lato B 0.783480 (+3.35e-02) optimal
+d=4: 16 coppie, scarto minimo da eta0: +1.143e-02

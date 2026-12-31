@@ -1,0 +1,276 @@
+seme base 20261231 - istanze 121 - processi 10
+Haar d4 n8            0 seme=[20261231, 6, 0] un_lato=1 eta=0.7484970381523228 AlmostSolved it=13 res=2.5e-09 mineig=-4.0e-18 192.1s
+Haar d4 n8            1 seme=[20261231, 6, 1] un_lato=1 eta=0.7488564852856556 AlmostSolved it=12 res=3.0e-08 mineig=-5.8e-18 213.1s
+Haar d4 n8            0 seme=[20261231, 6, 0] un_lato=0 eta=0.7490739672028122 AlmostSolved it=13 res=5.3e-08 mineig=5.6e-10 358.9s
+Haar d4 n8            1 seme=[20261231, 6, 1] un_lato=0 eta=0.7493430488082622 Solved it=13 res=1.3e-09 mineig=1.2e-11 375.1s
+Haar d4 n8            3 seme=[20261231, 6, 3] un_lato=0 eta=0.7491627405065806 AlmostSolved it=13 res=9.2e-09 mineig=5.2e-11 375.1s
+Haar d4 n8            5 seme=[20261231, 6, 5] un_lato=0 eta=0.7492042038968276 AlmostSolved it=13 res=6.0e-08 mineig=6.3e-10 382.7s
+Haar d4 n8            2 seme=[20261231, 6, 2] un_lato=0 eta=0.7491807301919576 AlmostSolved it=13 res=2.8e-08 mineig=1.4e-10 392.2s
+Haar d4 n8            4 seme=[20261231, 6, 4] un_lato=0 eta=0.7492809708929192 AlmostSolved it=12 res=2.6e-07 mineig=1.3e-09 407.0s
+Haar d4 n8            2 seme=[20261231, 6, 2] un_lato=1 eta=0.7486463860712609 AlmostSolved it=13 res=4.8e-08 mineig=-6.5e-18 216.0s
+Haar d3 n9            0 seme=[20261231, 3, 0] un_lato=0 eta=0.7886751369601963 AlmostSolved it=13 res=1.3e-08 mineig=2.1e-10 28.7s
+Haar d4 n8            3 seme=[20261231, 6, 3] un_lato=1 eta=0.7485828048458262 AlmostSolved it=14 res=4.2e-09 mineig=-4.0e-18 213.5s
+Haar d3 n9            2 seme=[20261231, 3, 2] un_lato=0 eta=0.7886751401022838 AlmostSolved it=11 res=3.5e-08 mineig=3.0e-10 21.5s
+Haar d4 n8            6 seme=[20261231, 6, 6] un_lato=0 eta=0.749259852492354 AlmostSolved it=13 res=2.7e-08 mineig=4.1e-11 432.3s
+Haar d3 n9            1 seme=[20261231, 3, 1] un_lato=0 eta=0.788675135965832 AlmostSolved it=14 res=7.6e-09 mineig=1.3e-10 29.8s
+Haar d4 n8            7 seme=[20261231, 6, 7] un_lato=0 eta=0.7493787497756678 AlmostSolved it=14 res=1.0e-08 mineig=2.8e-11 436.1s
+Haar d3 n9            3 seme=[20261231, 3, 3] un_lato=0 eta=0.788675137040544 AlmostSolved it=13 res=1.4e-08 mineig=2.5e-10 21.2s
+Haar d3 n9            7 seme=[20261231, 3, 7] un_lato=0 eta=0.7885668565198921 AlmostSolved it=15 res=3.6e-08 mineig=1.3e-10 22.1s
+Haar d3 n9            6 seme=[20261231, 3, 6] un_lato=0 eta=0.7886751470843089 AlmostSolved it=14 res=6.0e-08 mineig=5.7e-10 27.1s
+Haar d3 n9            5 seme=[20261231, 3, 5] un_lato=0 eta=0.788675135443739 AlmostSolved it=15 res=4.0e-09 mineig=5.8e-11 31.3s
+Haar d3 n9            4 seme=[20261231, 3, 4] un_lato=0 eta=0.788597788863789 AlmostSolved it=14 res=2.9e-08 mineig=1.4e-10 34.6s
+Haar d3 n9            8 seme=[20261231, 3, 8] un_lato=0 eta=0.7886397764118386 AlmostSolved it=14 res=4.0e-08 mineig=4.7e-10 36.0s
+Haar d3 n9            9 seme=[20261231, 3, 9] un_lato=0 eta=0.7886751596126489 AlmostSolved it=15 res=1.3e-07 mineig=1.7e-09 33.1s
+Haar d3 n9           13 seme=[20261231, 3, 13] un_lato=0 eta=0.7886751352235978 AlmostSolved it=13 res=3.1e-09 mineig=1.9e-11 18.2s
+Haar d3 n9            0 seme=[20261231, 3, 0] un_lato=1 eta=0.7886751476396908 AlmostSolved it=11 res=6.6e-08 mineig=-5.8e-18 1.1s
+Haar d3 n9           12 seme=[20261231, 3, 12] un_lato=0 eta=0.7884298962812832 AlmostSolved it=13 res=3.3e-08 mineig=2.0e-10 22.1s
+Haar d3 n9            1 seme=[20261231, 3, 1] un_lato=1 eta=0.7886751352521147 Solved it=12 res=3.6e-09 mineig=-4.9e-18 2.7s
+Haar d3 n9            2 seme=[20261231, 3, 2] un_lato=1 eta=0.7886751365905235 AlmostSolved it=11 res=1.1e-08 mineig=-5.2e-18 2.0s
+Haar d3 n9           11 seme=[20261231, 3, 11] un_lato=0 eta=0.7886751352728626 AlmostSolved it=13 res=3.9e-09 mineig=4.2e-11 26.3s
+Haar d3 n9            5 seme=[20261231, 3, 5] un_lato=1 eta=0.7886751365507796 AlmostSolved it=13 res=1.1e-08 mineig=-9.1e-18 1.3s
+Haar d3 n9           10 seme=[20261231, 3, 10] un_lato=0 eta=0.7886751372042746 AlmostSolved it=14 res=1.3e-08 mineig=2.5e-10 29.3s
+Haar d3 n9            3 seme=[20261231, 3, 3] un_lato=1 eta=0.7886751356765692 AlmostSolved it=12 res=5.5e-09 mineig=-1.2e-17 4.0s
+Haar d3 n9            4 seme=[20261231, 3, 4] un_lato=1 eta=0.7884251617063945 AlmostSolved it=13 res=8.9e-09 mineig=-3.3e-18 4.4s
+Haar d3 n9            6 seme=[20261231, 3, 6] un_lato=1 eta=0.7886751404977125 AlmostSolved it=14 res=3.3e-08 mineig=-7.3e-18 3.4s
+Haar d3 n9            8 seme=[20261231, 3, 8] un_lato=1 eta=0.7885691802392897 AlmostSolved it=13 res=9.4e-09 mineig=-9.4e-18 3.6s
+Haar d3 n9            7 seme=[20261231, 3, 7] un_lato=1 eta=0.7883458711300639 AlmostSolved it=12 res=2.6e-08 mineig=-5.4e-18 4.8s
+Haar d3 n9           11 seme=[20261231, 3, 11] un_lato=1 eta=0.7886751390325755 AlmostSolved it=11 res=2.4e-08 mineig=-9.8e-18 0.9s
+Haar d3 n9           13 seme=[20261231, 3, 13] un_lato=1 eta=0.7886751389959179 AlmostSolved it=12 res=2.4e-08 mineig=-9.9e-18 1.1s
+Haar d3 n9           14 seme=[20261231, 3, 14] un_lato=1 eta=0.7886751361568386 AlmostSolved it=12 res=8.4e-09 mineig=-6.3e-18 0.9s
+Haar d3 n9           10 seme=[20261231, 3, 10] un_lato=1 eta=0.7886751418503954 AlmostSolved it=12 res=3.7e-08 mineig=-8.1e-18 4.4s
+Haar d3 n9            9 seme=[20261231, 3, 9] un_lato=1 eta=0.7886751361448507 AlmostSolved it=13 res=8.5e-09 mineig=-3.8e-18 5.2s
+Haar d3 n9           12 seme=[20261231, 3, 12] un_lato=1 eta=0.7880835307224494 AlmostSolved it=13 res=7.9e-09 mineig=-7.5e-18 4.1s
+SIC d3                0 seme=None un_lato=1 eta=0.7886751355769439 AlmostSolved it=16 res=5.0e-09 mineig=-8.0e-18 15.4s
+Haar d3 n9           14 seme=[20261231, 3, 14] un_lato=0 eta=0.7886751415286765 AlmostSolved it=14 res=3.5e-08 mineig=2.0e-10 42.7s
+SIC d3                0 seme=None un_lato=0 eta=0.788675136558662 AlmostSolved it=16 res=8.0e-09 mineig=1.2e-11 48.4s
+Haar d4 n8            4 seme=[20261231, 6, 4] un_lato=1 eta=0.748752245830217 Solved it=12 res=1.5e-09 mineig=-6.8e-18 218.7s
+Haar d4 n8            5 seme=[20261231, 6, 5] un_lato=1 eta=0.7486661561741771 AlmostSolved it=13 res=3.3e-09 mineig=-1.5e-17 242.7s
+Haar d4 n8            7 seme=[20261231, 6, 7] un_lato=1 eta=0.748972929312568 AlmostSolved it=13 res=3.9e-09 mineig=-7.3e-18 240.8s
+Haar d4 n8            6 seme=[20261231, 6, 6] un_lato=1 eta=0.7487628090364837 AlmostSolved it=13 res=2.1e-08 mineig=-7.3e-18 258.0s
+Haar d4 n6            0 seme=[20261231, 5, 0] un_lato=0 eta=0.7487892454179399 AlmostSolved it=12 res=2.2e-08 mineig=2.9e-10 199.9s
+Haar d4 n6            1 seme=[20261231, 5, 1] un_lato=0 eta=0.7489027138480422 AlmostSolved it=14 res=4.6e-09 mineig=1.9e-11 203.1s
+Haar d4 n6            4 seme=[20261231, 5, 4] un_lato=0 eta=0.7484391179895008 AlmostSolved it=13 res=8.6e-09 mineig=1.7e-10 195.3s
+Haar d4 n6            2 seme=[20261231, 5, 2] un_lato=0 eta=0.7476472742947119 AlmostSolved it=13 res=1.4e-08 mineig=5.0e-11 219.1s
+Haar d4 n6            0 seme=[20261231, 5, 0] un_lato=1 eta=0.7481326700738664 AlmostSolved it=12 res=2.5e-08 mineig=-3.8e-18 97.8s
+Haar d4 n6            1 seme=[20261231, 5, 1] un_lato=1 eta=0.7482214045216224 AlmostSolved it=12 res=8.3e-09 mineig=-1.8e-17 107.8s
+Haar d4 n6            3 seme=[20261231, 5, 3] un_lato=0 eta=0.7479814542456518 AlmostSolved it=13 res=2.5e-08 mineig=3.7e-10 230.3s
+Haar d4 n6            6 seme=[20261231, 5, 6] un_lato=0 eta=0.7480527858444803 AlmostSolved it=13 res=2.2e-08 mineig=1.3e-10 199.7s
+Haar d4 n6            2 seme=[20261231, 5, 2] un_lato=1 eta=0.7463595169552159 AlmostSolved it=13 res=1.4e-08 mineig=-5.2e-18 94.4s
+Haar d4 n6            5 seme=[20261231, 5, 5] un_lato=0 eta=0.7485411260428789 AlmostSolved it=14 res=2.0e-09 mineig=3.1e-11 268.1s
+Haar d4 n6            3 seme=[20261231, 5, 3] un_lato=1 eta=0.7468857343772647 AlmostSolved it=12 res=1.9e-08 mineig=-8.3e-18 105.3s
+Haar d4 n6            4 seme=[20261231, 5, 4] un_lato=1 eta=0.7475878971781145 AlmostSolved it=14 res=1.5e-08 mineig=-1.1e-17 105.6s
+Haar d4 n6            5 seme=[20261231, 5, 5] un_lato=1 eta=0.747646328595022 AlmostSolved it=13 res=2.7e-09 mineig=-9.6e-18 112.6s
+Haar d4 n6            6 seme=[20261231, 5, 6] un_lato=1 eta=0.7469649101136265 AlmostSolved it=12 res=5.7e-09 mineig=-8.3e-18 108.0s
+Haar d4 n6            7 seme=[20261231, 5, 7] un_lato=1 eta=0.7460128468557655 AlmostSolved it=11 res=3.4e-08 mineig=-7.7e-18 91.8s
+Haar d4 n5            0 seme=[20261231, 4, 0] un_lato=0 eta=0.74773082136925 AlmostSolved it=12 res=4.7e-09 mineig=4.7e-11 98.6s
+Haar d4 n6            7 seme=[20261231, 5, 7] un_lato=0 eta=0.7474000353512936 AlmostSolved it=13 res=9.9e-09 mineig=1.5e-10 222.5s
+Haar d4 n5            0 seme=[20261231, 4, 0] un_lato=1 eta=0.7464551219468653 AlmostSolved it=12 res=9.1e-09 mineig=-6.1e-18 47.7s
+Haar d4 n5            3 seme=[20261231, 4, 3] un_lato=0 eta=0.7473055386718833 AlmostSolved it=11 res=3.3e-08 mineig=7.2e-11 105.5s
+Haar d4 n5            1 seme=[20261231, 4, 1] un_lato=1 eta=0.7469950561253537 AlmostSolved it=12 res=1.0e-08 mineig=-7.1e-18 57.2s
+Haar d4 n5            2 seme=[20261231, 4, 2] un_lato=0 eta=0.7482056747625845 AlmostSolved it=12 res=1.9e-08 mineig=9.0e-11 130.5s
+Haar d4 n5            6 seme=[20261231, 4, 6] un_lato=0 eta=0.7472164341656783 AlmostSolved it=11 res=9.0e-09 mineig=7.3e-11 96.4s
+piatto(4,5)           0 seme=None un_lato=0 eta=0.746260407913714 AlmostSolved it=9 res=5.3e-08 mineig=7.2e-10 92.7s
+Haar d4 n5            1 seme=[20261231, 4, 1] un_lato=0 eta=0.748031656886512 AlmostSolved it=13 res=8.0e-09 mineig=1.1e-10 149.5s
+Haar d4 n5            4 seme=[20261231, 4, 4] un_lato=0 eta=0.7467403472182969 AlmostSolved it=11 res=1.7e-08 mineig=9.8e-11 136.9s
+Haar d4 n5            7 seme=[20261231, 4, 7] un_lato=0 eta=0.7471652900772707 AlmostSolved it=11 res=1.4e-08 mineig=8.6e-12 114.4s
+Haar d3 n6            0 seme=[20261231, 2, 0] un_lato=0 eta=0.7876395124463796 AlmostSolved it=13 res=4.0e-09 mineig=4.8e-11 5.7s
+Haar d3 n6            1 seme=[20261231, 2, 1] un_lato=0 eta=0.7867814459290663 AlmostSolved it=12 res=2.6e-09 mineig=2.8e-11 5.8s
+Haar d4 n5            2 seme=[20261231, 4, 2] un_lato=1 eta=0.7471510687264369 AlmostSolved it=11 res=1.6e-08 mineig=-7.5e-18 63.2s
+Haar d3 n6            2 seme=[20261231, 2, 2] un_lato=0 eta=0.7880186055982416 Solved it=14 res=1.2e-09 mineig=3.1e-11 6.4s
+Haar d4 n5            3 seme=[20261231, 4, 3] un_lato=1 eta=0.7458360391983637 AlmostSolved it=11 res=6.6e-09 mineig=-7.5e-18 59.0s
+Haar d4 n5            5 seme=[20261231, 4, 5] un_lato=0 eta=0.7473013620367389 AlmostSolved it=12 res=1.4e-08 mineig=1.7e-10 143.3s
+Haar d3 n6            3 seme=[20261231, 2, 3] un_lato=0 eta=0.7878065745204628 AlmostSolved it=14 res=9.0e-09 mineig=1.9e-10 10.5s
+Haar d3 n6            6 seme=[20261231, 2, 6] un_lato=0 eta=0.7859740196344104 AlmostSolved it=12 res=1.3e-08 mineig=1.4e-10 8.7s
+Haar d4 n5            4 seme=[20261231, 4, 4] un_lato=1 eta=0.7449800914721166 AlmostSolved it=10 res=2.0e-08 mineig=-5.5e-18 71.5s
+Haar d3 n6            5 seme=[20261231, 2, 5] un_lato=0 eta=0.7868411776946208 AlmostSolved it=12 res=1.2e-08 mineig=8.8e-11 16.2s
+Haar d3 n6            4 seme=[20261231, 2, 4] un_lato=0 eta=0.7859860835495317 AlmostSolved it=14 res=7.1e-09 mineig=7.6e-11 19.3s
+Haar d3 n6            8 seme=[20261231, 2, 8] un_lato=0 eta=0.7871925076348548 AlmostSolved it=13 res=5.1e-09 mineig=8.3e-11 11.2s
+Haar d3 n6            7 seme=[20261231, 2, 7] un_lato=0 eta=0.7875775966717112 AlmostSolved it=14 res=6.7e-09 mineig=1.1e-10 14.7s
+Haar d3 n6           11 seme=[20261231, 2, 11] un_lato=0 eta=0.7870726039203605 AlmostSolved it=12 res=4.3e-09 mineig=2.3e-11 12.0s
+Haar d3 n6            9 seme=[20261231, 2, 9] un_lato=0 eta=0.788420183592922 AlmostSolved it=13 res=1.2e-08 mineig=3.0e-10 17.9s
+Haar d3 n6           13 seme=[20261231, 2, 13] un_lato=0 eta=0.7865665142614513 AlmostSolved it=13 res=2.1e-08 mineig=4.2e-10 11.2s
+Haar d3 n6           12 seme=[20261231, 2, 12] un_lato=0 eta=0.78852616831979 AlmostSolved it=12 res=1.0e-07 mineig=9.8e-10 13.5s
+Haar d3 n6           10 seme=[20261231, 2, 10] un_lato=0 eta=0.7878546518404881 AlmostSolved it=13 res=6.7e-09 mineig=3.8e-11 15.8s
+Haar d4 n5            6 seme=[20261231, 4, 6] un_lato=1 eta=0.7456777061986711 AlmostSolved it=10 res=2.0e-08 mineig=-9.6e-18 59.9s
+piatto(4,5)           0 seme=None un_lato=1 eta=0.744277450439364 AlmostSolved it=9 res=1.2e-08 mineig=-1.4e-17 65.2s
+Haar d4 n5            5 seme=[20261231, 4, 5] un_lato=1 eta=0.7458201035632608 AlmostSolved it=11 res=6.8e-09 mineig=-7.8e-18 71.4s
+Haar d3 n6           14 seme=[20261231, 2, 14] un_lato=0 eta=0.7882106405165389 AlmostSolved it=13 res=8.8e-09 mineig=2.5e-10 18.6s
+sbilanciato d3 n6     5 seme=[20261231, 31, 5] un_lato=0 eta=0.7866992747902358 AlmostSolved it=13 res=7.4e-08 mineig=1.0e-09 8.5s
+sbilanciato d3 n6     0 seme=[20261231, 31, 0] un_lato=0 eta=0.7881198762466719 AlmostSolved it=13 res=2.7e-09 mineig=7.3e-11 12.9s
+sbilanciato d3 n6     3 seme=[20261231, 31, 3] un_lato=0 eta=0.7875801347105019 AlmostSolved it=12 res=2.8e-07 mineig=3.5e-10 13.2s
+Haar d3 n6            0 seme=[20261231, 2, 0] un_lato=1 eta=0.7863740690650234 AlmostSolved it=12 res=4.1e-09 mineig=-1.7e-17 2.5s
+Haar d3 n6            1 seme=[20261231, 2, 1] un_lato=1 eta=0.7847405497232449 AlmostSolved it=13 res=3.7e-09 mineig=-8.2e-18 2.6s
+sbilanciato d3 n6     4 seme=[20261231, 31, 4] un_lato=0 eta=0.7871169735333549 AlmostSolved it=12 res=1.0e-08 mineig=2.3e-10 15.4s
+sbilanciato d3 n6     2 seme=[20261231, 31, 2] un_lato=0 eta=0.7878177855231355 AlmostSolved it=13 res=9.3e-09 mineig=2.7e-10 17.0s
+sbilanciato d3 n6     6 seme=[20261231, 31, 6] un_lato=0 eta=0.7876137129480973 AlmostSolved it=14 res=8.0e-09 mineig=1.4e-10 10.1s
+Haar d3 n6            2 seme=[20261231, 2, 2] un_lato=1 eta=0.787412112435946 AlmostSolved it=13 res=1.1e-08 mineig=-1.2e-17 6.4s
+Haar d4 n5            7 seme=[20261231, 4, 7] un_lato=1 eta=0.74561076581924 AlmostSolved it=11 res=7.3e-09 mineig=-9.1e-18 78.3s
+Haar d3 n6            3 seme=[20261231, 2, 3] un_lato=1 eta=0.7865321115762104 AlmostSolved it=12 res=1.3e-08 mineig=-1.6e-17 4.7s
+sbilanciato d3 n6     1 seme=[20261231, 31, 1] un_lato=0 eta=0.7842972705901801 AlmostSolved it=15 res=1.0e-08 mineig=3.0e-10 21.5s
+Haar d3 n6            5 seme=[20261231, 2, 5] un_lato=1 eta=0.7853575939049018 AlmostSolved it=11 res=1.0e-08 mineig=-8.0e-18 4.4s
+Haar d3 n6            4 seme=[20261231, 2, 4] un_lato=1 eta=0.7833858211452311 AlmostSolved it=11 res=1.1e-08 mineig=-6.5e-18 4.6s
+Haar d3 n6            6 seme=[20261231, 2, 6] un_lato=1 eta=0.7837370502751212 Solved it=12 res=1.3e-09 mineig=-1.2e-17 4.9s
+Haar d3 n6            7 seme=[20261231, 2, 7] un_lato=1 eta=0.7863222370721429 Solved it=11 res=2.2e-09 mineig=-8.7e-18 3.5s
+Haar d3 n6           11 seme=[20261231, 2, 11] un_lato=1 eta=0.7851598149345841 AlmostSolved it=12 res=7.4e-08 mineig=-1.3e-17 3.8s
+sbilanciato d3 n6     7 seme=[20261231, 31, 7] un_lato=0 eta=0.7881663554406627 AlmostSolved it=12 res=2.2e-08 mineig=1.8e-10 16.1s
+Haar d3 n6            8 seme=[20261231, 2, 8] un_lato=1 eta=0.7857916878337606 AlmostSolved it=11 res=9.0e-09 mineig=-1.7e-17 4.9s
+Haar d3 n6            9 seme=[20261231, 2, 9] un_lato=1 eta=0.7881794325265957 AlmostSolved it=12 res=2.5e-08 mineig=-1.1e-17 4.7s
+sbilanciato d3 n6     8 seme=[20261231, 31, 8] un_lato=0 eta=0.7884916947946642 AlmostSolved it=13 res=3.6e-08 mineig=1.0e-09 16.0s
+Haar d3 n6           10 seme=[20261231, 2, 10] un_lato=1 eta=0.786798475421195 Solved it=11 res=1.8e-09 mineig=-2.5e-17 5.9s
+sbilanciato d3 n6     9 seme=[20261231, 31, 9] un_lato=0 eta=0.7881725828179929 AlmostSolved it=14 res=9.4e-09 mineig=2.6e-10 18.0s
+Haar d3 n6           12 seme=[20261231, 2, 12] un_lato=1 eta=0.7883466865070584 AlmostSolved it=11 res=5.0e-08 mineig=-7.3e-18 7.3s
+Haar d3 n6           13 seme=[20261231, 2, 13] un_lato=1 eta=0.7844125451138891 AlmostSolved it=11 res=1.8e-08 mineig=-1.7e-17 5.5s
+Haar d3 n6           14 seme=[20261231, 2, 14] un_lato=1 eta=0.7876581359920575 AlmostSolved it=14 res=1.5e-08 mineig=-4.0e-18 6.0s
+sbilanciato d3 n6     5 seme=[20261231, 31, 5] un_lato=1 eta=0.784732385724966 AlmostSolved it=11 res=9.6e-09 mineig=-7.9e-18 3.5s
+sbilanciato d3 n6     3 seme=[20261231, 31, 3] un_lato=1 eta=0.786568027301443 Solved it=11 res=2.4e-09 mineig=-9.2e-18 5.1s
+sbilanciato d3 n6     2 seme=[20261231, 31, 2] un_lato=1 eta=0.7870742796586431 AlmostSolved it=13 res=3.1e-09 mineig=-1.6e-17 5.5s
+sbilanciato d3 n6     1 seme=[20261231, 31, 1] un_lato=1 eta=0.7805885371764113 AlmostSolved it=12 res=1.8e-08 mineig=-7.5e-18 6.1s
+sbilanciato d3 n6     0 seme=[20261231, 31, 0] un_lato=1 eta=0.7875191655448996 AlmostSolved it=12 res=4.7e-09 mineig=-1.1e-17 6.7s
+sbilanciato d3 n6     8 seme=[20261231, 31, 8] un_lato=1 eta=0.7882853684237557 AlmostSolved it=13 res=5.8e-09 mineig=-9.4e-18 3.2s
+sbilanciato d3 n6     4 seme=[20261231, 31, 4] un_lato=1 eta=0.7852368600578994 AlmostSolved it=11 res=3.5e-08 mineig=-5.1e-18 6.0s
+sbilanciato d3 n6     6 seme=[20261231, 31, 6] un_lato=1 eta=0.7862936002987259 AlmostSolved it=11 res=3.0e-08 mineig=-7.0e-18 5.6s
+Haar d3 n5            3 seme=[20261231, 1, 3] un_lato=0 eta=0.7863514125542371 AlmostSolved it=12 res=5.0e-09 mineig=3.2e-11 4.2s
+sbilanciato d3 n6     7 seme=[20261231, 31, 7] un_lato=1 eta=0.7874784243832496 AlmostSolved it=12 res=9.7e-09 mineig=-1.9e-17 7.4s
+Haar d3 n5            1 seme=[20261231, 1, 1] un_lato=0 eta=0.786547676609025 AlmostSolved it=13 res=3.8e-09 mineig=3.9e-11 7.3s
+Haar d3 n5            0 seme=[20261231, 1, 0] un_lato=0 eta=0.7860025415124068 Solved it=12 res=1.6e-09 mineig=3.2e-11 8.0s
+Haar d3 n5            6 seme=[20261231, 1, 6] un_lato=0 eta=0.7881517636574152 AlmostSolved it=13 res=3.0e-09 mineig=9.1e-11 6.4s
+sbilanciato d3 n6     9 seme=[20261231, 31, 9] un_lato=1 eta=0.7876890577828596 AlmostSolved it=12 res=7.1e-09 mineig=-3.3e-18 8.8s
+Haar d3 n5            4 seme=[20261231, 1, 4] un_lato=0 eta=0.7882023653130351 Solved it=13 res=1.4e-09 mineig=2.4e-11 7.8s
+Haar d3 n5            2 seme=[20261231, 1, 2] un_lato=0 eta=0.787543965383244 Solved it=13 res=8.6e-10 mineig=2.4e-11 9.4s
+Haar d3 n5            5 seme=[20261231, 1, 5] un_lato=0 eta=0.7870540497773106 AlmostSolved it=12 res=8.5e-09 mineig=1.8e-10 9.1s
+Haar d3 n5           14 seme=[20261231, 1, 14] un_lato=0 eta=0.7871933368313777 AlmostSolved it=13 res=1.9e-08 mineig=2.1e-11 3.7s
+Haar d3 n5           11 seme=[20261231, 1, 11] un_lato=0 eta=0.786411438415996 AlmostSolved it=12 res=6.2e-09 mineig=1.6e-10 5.0s
+Haar d3 n5            7 seme=[20261231, 1, 7] un_lato=0 eta=0.7875160673761689 AlmostSolved it=12 res=1.1e-08 mineig=3.4e-10 10.2s
+Haar d3 n5            9 seme=[20261231, 1, 9] un_lato=0 eta=0.7856298975405588 AlmostSolved it=12 res=3.8e-09 mineig=1.1e-11 8.7s
+Haar d3 n5            0 seme=[20261231, 1, 0] un_lato=1 eta=0.7835141070472804 AlmostSolved it=11 res=1.2e-08 mineig=-9.4e-18 4.9s
+Haar d3 n5           13 seme=[20261231, 1, 13] un_lato=0 eta=0.786839848034933 AlmostSolved it=12 res=9.8e-09 mineig=2.9e-10 7.6s
+Haar d3 n5            1 seme=[20261231, 1, 1] un_lato=1 eta=0.7845165029596397 Solved it=12 res=1.8e-09 mineig=-1.3e-17 3.7s
+Haar d3 n5            2 seme=[20261231, 1, 2] un_lato=1 eta=0.7862004591728817 AlmostSolved it=11 res=1.5e-08 mineig=-7.3e-18 3.6s
+Haar d3 n5            8 seme=[20261231, 1, 8] un_lato=0 eta=0.7875760345018558 Solved it=13 res=8.2e-10 mineig=3.0e-11 11.8s
+piatto(3,5)           0 seme=None un_lato=0 eta=0.7886751346456553 Solved it=10 res=5.7e-10 mineig=2.5e-12 7.1s
+Haar d3 n5            3 seme=[20261231, 1, 3] un_lato=1 eta=0.7844180955233049 AlmostSolved it=12 res=3.3e-09 mineig=-7.9e-18 3.3s
+Haar d3 n5           10 seme=[20261231, 1, 10] un_lato=0 eta=0.7856977349518287 AlmostSolved it=14 res=7.5e-09 mineig=7.2e-11 10.2s
+Haar d3 n5            9 seme=[20261231, 1, 9] un_lato=1 eta=0.783030269695091 AlmostSolved it=11 res=4.5e-09 mineig=-1.2e-17 1.8s
+Haar d3 n5           11 seme=[20261231, 1, 11] un_lato=1 eta=0.7842120062855508 AlmostSolved it=11 res=9.8e-09 mineig=-9.9e-18 1.5s
+Haar d3 n5            4 seme=[20261231, 1, 4] un_lato=1 eta=0.7876287501273126 AlmostSolved it=12 res=3.8e-09 mineig=-2.2e-17 6.0s
+Haar d3 n5           14 seme=[20261231, 1, 14] un_lato=1 eta=0.7858451957586043 AlmostSolved it=11 res=3.8e-08 mineig=-1.2e-17 1.6s
+Haar d3 n5            8 seme=[20261231, 1, 8] un_lato=1 eta=0.7863571205233124 AlmostSolved it=12 res=3.5e-09 mineig=-8.4e-18 4.1s
+Haar d3 n5           12 seme=[20261231, 1, 12] un_lato=0 eta=0.785512235566887 AlmostSolved it=14 res=2.3e-09 mineig=3.2e-11 13.1s
+Haar d3 n5           12 seme=[20261231, 1, 12] un_lato=1 eta=0.7831951597551298 AlmostSolved it=11 res=1.2e-08 mineig=-1.5e-17 3.5s
+Haar d3 n5           10 seme=[20261231, 1, 10] un_lato=1 eta=0.7829648321821008 Solved it=11 res=2.3e-09 mineig=-7.3e-18 5.4s
+Haar d3 n5            6 seme=[20261231, 1, 6] un_lato=1 eta=0.7875174837688749 AlmostSolved it=12 res=1.7e-08 mineig=-1.9e-17 6.8s
+Haar d3 n5            7 seme=[20261231, 1, 7] un_lato=1 eta=0.7864876095093829 AlmostSolved it=13 res=3.9e-09 mineig=-1.8e-17 6.4s
+Haar d3 n5            5 seme=[20261231, 1, 5] un_lato=1 eta=0.7858549017406015 AlmostSolved it=14 res=1.6e-08 mineig=-1.1e-17 7.6s
+Haar d3 n5           13 seme=[20261231, 1, 13] un_lato=1 eta=0.7850968704451603 AlmostSolved it=13 res=1.6e-08 mineig=-1.8e-17 5.2s
+Haar d3 n4            0 seme=[20261231, 0, 0] un_lato=0 eta=0.7853856350645094 AlmostSolved it=11 res=2.9e-08 mineig=6.5e-11 3.5s
+Haar d3 n4            3 seme=[20261231, 0, 3] un_lato=0 eta=0.7858284553590966 AlmostSolved it=12 res=7.6e-09 mineig=1.5e-10 3.2s
+Haar d3 n4            1 seme=[20261231, 0, 1] un_lato=0 eta=0.7884306398211467 AlmostSolved it=14 res=2.5e-09 mineig=7.3e-11 3.9s
+piatto(3,5)           0 seme=None un_lato=1 eta=0.7886751338745848 AlmostSolved it=14 res=1.4e-08 mineig=-8.8e-18 5.3s
+Haar d3 n4           10 seme=[20261231, 0, 10] un_lato=0 eta=0.7827236797697579 AlmostSolved it=9 res=1.8e-07 mineig=5.8e-09 1.6s
+Haar d3 n4            8 seme=[20261231, 0, 8] un_lato=0 eta=0.7824193062696974 AlmostSolved it=11 res=2.7e-09 mineig=6.0e-11 2.9s
+Haar d3 n4            4 seme=[20261231, 0, 4] un_lato=0 eta=0.7872213293697794 AlmostSolved it=13 res=2.2e-09 mineig=4.2e-12 4.6s
+Haar d3 n4            5 seme=[20261231, 0, 5] un_lato=0 eta=0.7821488313425762 AlmostSolved it=11 res=2.3e-09 mineig=8.4e-11 4.6s
+Haar d3 n4            2 seme=[20261231, 0, 2] un_lato=0 eta=0.7885013208325186 AlmostSolved it=12 res=2.0e-08 mineig=4.3e-10 6.4s
+Haar d3 n4            9 seme=[20261231, 0, 9] un_lato=0 eta=0.7827536190772844 AlmostSolved it=10 res=9.1e-09 mineig=2.5e-10 3.9s
+Haar d3 n4           13 seme=[20261231, 0, 13] un_lato=0 eta=0.7879355132805573 AlmostSolved it=15 res=3.2e-09 mineig=1.1e-10 2.6s
+Haar d3 n4            6 seme=[20261231, 0, 6] un_lato=0 eta=0.7841744623259664 AlmostSolved it=12 res=4.9e-09 mineig=1.9e-10 5.8s
+Haar d3 n4            7 seme=[20261231, 0, 7] un_lato=0 eta=0.7857484847016903 AlmostSolved it=12 res=6.7e-09 mineig=6.6e-11 5.9s
+rango2 d3 n4          1 seme=[20261231, 21, 1] un_lato=0 eta=0.83679542563862 AlmostSolved it=13 res=4.0e-09 mineig=9.8e-11 2.4s
+tetraedro d3          0 seme=None un_lato=0 eta=0.7811949899498629 Solved it=9 res=1.7e-09 mineig=3.1e-11 3.0s
+Haar d3 n4           12 seme=[20261231, 0, 12] un_lato=0 eta=0.7844780170512664 AlmostSolved it=12 res=3.5e-09 mineig=1.1e-10 4.9s
+Haar d3 n4           11 seme=[20261231, 0, 11] un_lato=0 eta=0.7875808764470145 AlmostSolved it=13 res=1.1e-08 mineig=1.1e-10 6.1s
+rango2 d3 n4          3 seme=[20261231, 21, 3] un_lato=0 eta=0.8331213748233557 AlmostSolved it=11 res=2.8e-08 mineig=4.1e-11 2.6s
+piatto(3,4)           0 seme=None un_lato=0 eta=0.7811949868754817 AlmostSolved it=9 res=3.8e-08 mineig=6.2e-10 4.7s
+rango2 d3 n4          0 seme=[20261231, 21, 0] un_lato=0 eta=0.8413704862355477 AlmostSolved it=14 res=9.9e-09 mineig=1.4e-10 4.9s
+rango2 d3 n4          5 seme=[20261231, 21, 5] un_lato=0 eta=0.8572484066557594 AlmostSolved it=12 res=1.6e-08 mineig=6.8e-11 2.8s
+Haar d3 n4           14 seme=[20261231, 0, 14] un_lato=0 eta=0.786940451944822 AlmostSolved it=13 res=7.3e-09 mineig=2.1e-11 7.0s
+rango2 d3 n4          4 seme=[20261231, 21, 4] un_lato=0 eta=0.8367879085952845 Solved it=12 res=1.9e-09 mineig=2.4e-11 5.1s
+rango2 d3 n4          2 seme=[20261231, 21, 2] un_lato=0 eta=0.8507089858351129 AlmostSolved it=14 res=1.3e-08 mineig=9.0e-11 5.7s
+sbilanciato d3 n4     3 seme=[20261231, 30, 3] un_lato=0 eta=0.7879463588836325 AlmostSolved it=12 res=2.3e-09 mineig=3.3e-11 4.0s
+sbilanciato d3 n4     1 seme=[20261231, 30, 1] un_lato=0 eta=0.7859041509057697 AlmostSolved it=11 res=4.4e-09 mineig=6.2e-11 4.9s
+sbilanciato d3 n4     0 seme=[20261231, 30, 0] un_lato=0 eta=0.7880370791873342 AlmostSolved it=14 res=8.4e-09 mineig=8.1e-11 5.5s
+sbilanciato d3 n4     5 seme=[20261231, 30, 5] un_lato=0 eta=0.7882984322900166 AlmostSolved it=14 res=2.9e-09 mineig=1.1e-10 3.7s
+sbilanciato d3 n4     4 seme=[20261231, 30, 4] un_lato=0 eta=0.7858489060410139 AlmostSolved it=12 res=3.1e-09 mineig=1.3e-10 4.5s
+sbilanciato d3 n4     8 seme=[20261231, 30, 8] un_lato=0 eta=0.7880613535713232 Solved it=12 res=1.1e-09 mineig=2.8e-11 2.8s
+sbilanciato d3 n4     2 seme=[20261231, 30, 2] un_lato=0 eta=0.7874186773429468 AlmostSolved it=13 res=3.3e-09 mineig=6.4e-11 6.2s
+sbilanciato d3 n4     6 seme=[20261231, 30, 6] un_lato=0 eta=0.7873417330362136 AlmostSolved it=12 res=5.2e-09 mineig=6.8e-11 3.9s
+Haar d3 n4            1 seme=[20261231, 0, 1] un_lato=1 eta=0.7880294544888422 AlmostSolved it=14 res=6.7e-09 mineig=-1.1e-17 1.8s
+sbilanciato d3 n4     9 seme=[20261231, 30, 9] un_lato=0 eta=0.785165268720484 AlmostSolved it=12 res=2.8e-09 mineig=1.3e-10 3.1s
+sbilanciato d3 n4     7 seme=[20261231, 30, 7] un_lato=0 eta=0.7883249408349838 AlmostSolved it=15 res=5.8e-09 mineig=2.4e-10 4.2s
+Haar d3 n4            2 seme=[20261231, 0, 2] un_lato=1 eta=0.7882183026604649 AlmostSolved it=14 res=1.2e-08 mineig=-1.2e-17 2.1s
+Haar d3 n4            0 seme=[20261231, 0, 0] un_lato=1 eta=0.7826256624652463 AlmostSolved it=10 res=1.4e-08 mineig=-3.4e-17 3.1s
+Haar d3 n4            3 seme=[20261231, 0, 3] un_lato=1 eta=0.7834874498857408 AlmostSolved it=10 res=1.3e-08 mineig=-2.0e-17 2.3s
+Haar d3 n4            4 seme=[20261231, 0, 4] un_lato=1 eta=0.7856143850916897 AlmostSolved it=13 res=1.6e-08 mineig=-1.1e-17 2.2s
+Haar d3 n4            9 seme=[20261231, 0, 9] un_lato=1 eta=0.778673118683514 AlmostSolved it=10 res=5.2e-09 mineig=-9.3e-18 1.3s
+Haar d3 n4            5 seme=[20261231, 0, 5] un_lato=1 eta=0.7776889666081015 AlmostSolved it=10 res=3.7e-09 mineig=-8.0e-18 2.0s
+piatto(3,4)           0 seme=None un_lato=1 eta=0.7763033683714442 AlmostSolved it=9 res=1.6e-08 mineig=-1.3e-17 0.7s
+Haar d3 n4            6 seme=[20261231, 0, 6] un_lato=1 eta=0.7805444609562061 AlmostSolved it=10 res=1.9e-08 mineig=-8.3e-18 2.5s
+Haar d3 n4            7 seme=[20261231, 0, 7] un_lato=1 eta=0.7829167262743882 AlmostSolved it=11 res=8.5e-09 mineig=-4.7e-18 2.3s
+Haar d3 n4            8 seme=[20261231, 0, 8] un_lato=1 eta=0.778088153943832 AlmostSolved it=9 res=2.2e-08 mineig=-9.5e-18 2.3s
+Haar d3 n4           14 seme=[20261231, 0, 14] un_lato=1 eta=0.7847983542318943 AlmostSolved it=12 res=4.8e-09 mineig=-1.1e-17 1.1s
+Haar d3 n4           10 seme=[20261231, 0, 10] un_lato=1 eta=0.7785309220246622 AlmostSolved it=9 res=3.5e-08 mineig=-1.6e-17 2.1s
+Haar d3 n4           11 seme=[20261231, 0, 11] un_lato=1 eta=0.7866375640740153 AlmostSolved it=11 res=2.9e-09 mineig=-1.2e-17 2.4s
+sbilanciato d3 n4     1 seme=[20261231, 30, 1] un_lato=1 eta=0.7833281903237403 AlmostSolved it=11 res=4.5e-09 mineig=-4.8e-18 1.3s
+Haar d3 n4           13 seme=[20261231, 0, 13] un_lato=1 eta=0.7869644049089931 AlmostSolved it=12 res=3.1e-09 mineig=-9.9e-18 2.8s
+sbilanciato d3 n4     4 seme=[20261231, 30, 4] un_lato=1 eta=0.7836934950897896 AlmostSolved it=10 res=1.1e-08 mineig=-6.1e-18 1.6s
+sbilanciato d3 n4     5 seme=[20261231, 30, 5] un_lato=1 eta=0.7879255899358922 Solved it=11 res=2.3e-09 mineig=-8.4e-18 1.4s
+sbilanciato d3 n4     3 seme=[20261231, 30, 3] un_lato=1 eta=0.7872279721652932 AlmostSolved it=11 res=1.4e-08 mineig=-3.2e-18 2.0s
+tetraedro d3          0 seme=None un_lato=1 eta=0.7763033678218964 AlmostSolved it=9 res=9.8e-09 mineig=-9.0e-18 2.8s
+sbilanciato d3 n4     6 seme=[20261231, 30, 6] un_lato=1 eta=0.7859738412824446 AlmostSolved it=12 res=1.0e-08 mineig=-5.7e-18 1.2s
+Haar d3 n4           12 seme=[20261231, 0, 12] un_lato=1 eta=0.7811611356583525 AlmostSolved it=10 res=1.9e-08 mineig=-6.9e-18 3.3s
+sbilanciato d3 n4     2 seme=[20261231, 30, 2] un_lato=1 eta=0.7863909243459309 AlmostSolved it=11 res=6.0e-09 mineig=-1.4e-17 2.5s
+sbilanciato d3 n4     7 seme=[20261231, 30, 7] un_lato=1 eta=0.7879138865115682 AlmostSolved it=12 res=1.7e-08 mineig=-3.5e-18 1.7s
+rango2 d3 n3          1 seme=[20261231, 20, 1] un_lato=0 eta=0.827253952122522 AlmostSolved it=12 res=4.6e-09 mineig=1.3e-10 1.2s
+sbilanciato d3 n4     0 seme=[20261231, 30, 0] un_lato=1 eta=0.7870864282263795 AlmostSolved it=13 res=3.6e-09 mineig=-4.0e-17 3.4s
+rango2 d3 n3          0 seme=[20261231, 20, 0] un_lato=0 eta=0.8314845192765442 AlmostSolved it=10 res=2.5e-08 mineig=1.3e-10 1.8s
+sbilanciato d3 n4     9 seme=[20261231, 30, 9] un_lato=1 eta=0.7824795580010507 AlmostSolved it=10 res=1.8e-08 mineig=-1.2e-17 2.0s
+rango2 d3 n3          3 seme=[20261231, 20, 3] un_lato=0 eta=0.8369450292516347 AlmostSolved it=11 res=3.9e-09 mineig=1.0e-10 1.9s
+rango2 d3 n3          5 seme=[20261231, 20, 5] un_lato=0 eta=0.8537274163846177 Solved it=13 res=1.9e-09 mineig=4.6e-11 1.7s
+sbilanciato d3 n4     8 seme=[20261231, 30, 8] un_lato=1 eta=0.7874590906823504 Solved it=11 res=2.4e-09 mineig=-1.6e-17 2.6s
+rango2 d3 n3          4 seme=[20261231, 20, 4] un_lato=0 eta=0.8404282227692845 AlmostSolved it=11 res=2.6e-09 mineig=4.1e-12 2.5s
+rango2 d3 n3          2 seme=[20261231, 20, 2] un_lato=0 eta=0.8684900676330735 AlmostSolved it=14 res=4.4e-09 mineig=1.1e-11 3.1s
+
+== eta^ch
+| famiglia | casi | eta0(d) | eta0(n) | min | mediana | max | min-eta0(d) | med-eta0(d) | max-eta0(d) | min-eta0(n) | med-eta0(n) | max-eta0(n) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Haar d3 n4 | 15 | 0.788675 | 0.750000 | 0.782149 | 0.785748 | 0.788501 | -0.006526 | -0.002927 | -0.000174 | +0.032149 | +0.035748 | +0.038501 |
+| Haar d3 n5 | 15 | 0.788675 | 0.723607 | 0.785512 | 0.786840 | 0.788202 | -0.003163 | -0.001835 | -0.000473 | +0.061905 | +0.063233 | +0.064596 |
+| Haar d3 n6 | 15 | 0.788675 | 0.704124 | 0.785974 | 0.787578 | 0.788526 | -0.002701 | -0.001098 | -0.000149 | +0.081850 | +0.083453 | +0.084402 |
+| Haar d3 n9 | 15 | 0.788675 | 0.666667 | 0.788430 | 0.788675 | 0.788675 | -0.000245 | +0.000000 | +0.000000 | +0.121763 | +0.122008 | +0.122008 |
+| Haar d4 n5 | 8 | 0.750000 | 0.723607 | 0.746740 | 0.747303 | 0.748206 | -0.003260 | -0.002697 | -0.001794 | +0.023134 | +0.023697 | +0.024599 |
+| Haar d4 n6 | 8 | 0.750000 | 0.704124 | 0.747400 | 0.748246 | 0.748903 | -0.002600 | -0.001754 | -0.001097 | +0.043276 | +0.044122 | +0.044779 |
+| Haar d4 n8 | 8 | 0.750000 | 0.676777 | 0.749074 | 0.749232 | 0.749379 | -0.000926 | -0.000768 | -0.000621 | +0.072297 | +0.072455 | +0.072602 |
+| piatto(3,4) | 1 | 0.788675 | 0.750000 | 0.781195 | 0.781195 | 0.781195 | -0.007480 | -0.007480 | -0.007480 | +0.031195 | +0.031195 | +0.031195 |
+| piatto(3,5) | 1 | 0.788675 | 0.723607 | 0.788675 | 0.788675 | 0.788675 | +0.000000 | +0.000000 | +0.000000 | +0.065068 | +0.065068 | +0.065068 |
+| piatto(4,5) | 1 | 0.750000 | 0.723607 | 0.746260 | 0.746260 | 0.746260 | -0.003740 | -0.003740 | -0.003740 | +0.022654 | +0.022654 | +0.022654 |
+| tetraedro d3 | 1 | 0.788675 | 0.750000 | 0.781195 | 0.781195 | 0.781195 | -0.007480 | -0.007480 | -0.007480 | +0.031195 | +0.031195 | +0.031195 |
+| SIC d3 | 1 | 0.788675 | 0.666667 | 0.788675 | 0.788675 | 0.788675 | +0.000000 | +0.000000 | +0.000000 | +0.122008 | +0.122008 | +0.122008 |
+| rango2 d3 n3 | 6 | 0.788675 | 0.788675 | 0.827254 | 0.838687 | 0.868490 | +0.038579 | +0.050011 | +0.079815 | +0.038579 | +0.050011 | +0.079815 |
+| rango2 d3 n4 | 6 | 0.788675 | 0.750000 | 0.833121 | 0.839083 | 0.857248 | +0.044446 | +0.050408 | +0.068573 | +0.083121 | +0.089083 | +0.107248 |
+| sbilanciato d3 n4 | 10 | 0.788675 | 0.750000 | 0.785165 | 0.787683 | 0.788325 | -0.003510 | -0.000993 | -0.000350 | +0.035165 | +0.037683 | +0.038325 |
+| sbilanciato d3 n6 | 10 | 0.788675 | 0.704124 | 0.784297 | 0.787716 | 0.788492 | -0.004378 | -0.000959 | -0.000183 | +0.080173 | +0.083592 | +0.084368 |
+stati: {'AlmostSolved': 110, 'Solved': 11} | residuo max 2.8e-07 | autov. min 2.5e-12 | max |primale-duale| 3.1e-09
+casi con eta >= eta0(d) - 1e-6: [('Haar d3 n9', 0, np.float64(0.0)), ('Haar d3 n9', 1, np.float64(0.0)), ('Haar d3 n9', 2, np.float64(0.0)), ('Haar d3 n9', 3, np.float64(0.0)), ('Haar d3 n9', 5, np.float64(0.0)), ('Haar d3 n9', 6, np.float64(0.0)), ('Haar d3 n9', 9, np.float64(0.0)), ('Haar d3 n9', 10, np.float64(0.0)), ('Haar d3 n9', 11, np.float64(0.0)), ('Haar d3 n9', 13, np.float64(0.0)), ('Haar d3 n9', 14, np.float64(0.0)), ('piatto(3,5)', 0, np.float64(0.0)), ('SIC d3', 0, np.float64(0.0)), ('rango2 d3 n3', 0, np.float64(0.0428094)), ('rango2 d3 n3', 1, np.float64(0.0385788)), ('rango2 d3 n3', 2, np.float64(0.0798149)), ('rango2 d3 n3', 3, np.float64(0.0482699)), ('rango2 d3 n3', 4, np.float64(0.0517531)), ('rango2 d3 n3', 5, np.float64(0.0650523)), ('rango2 d3 n4', 0, np.float64(0.0526954)), ('rango2 d3 n4', 1, np.float64(0.0481203)), ('rango2 d3 n4', 2, np.float64(0.0620339)), ('rango2 d3 n4', 3, np.float64(0.0444462)), ('rango2 d3 n4', 4, np.float64(0.0481128)), ('rango2 d3 n4', 5, np.float64(0.0685733))]
+
+== eta^ch UN LATO
+| famiglia | casi | eta0(d) | eta0(n) | min | mediana | max | min-eta0(d) | med-eta0(d) | max-eta0(d) | min-eta0(n) | med-eta0(n) | max-eta0(n) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Haar d3 n4 | 15 | 0.788675 | 0.750000 | 0.777689 | 0.782917 | 0.788218 | -0.010986 | -0.005758 | -0.000457 | +0.027689 | +0.032917 | +0.038218 |
+| Haar d3 n5 | 15 | 0.788675 | 0.723607 | 0.782965 | 0.785097 | 0.787629 | -0.005710 | -0.003578 | -0.001046 | +0.059358 | +0.061490 | +0.064022 |
+| Haar d3 n6 | 15 | 0.788675 | 0.704124 | 0.783386 | 0.786322 | 0.788347 | -0.005289 | -0.002353 | -0.000328 | +0.079262 | +0.082198 | +0.084223 |
+| Haar d3 n9 | 15 | 0.788675 | 0.666667 | 0.788084 | 0.788675 | 0.788675 | -0.000592 | +0.000000 | +0.000000 | +0.121417 | +0.122008 | +0.122008 |
+| Haar d4 n5 | 8 | 0.750000 | 0.723607 | 0.744980 | 0.745828 | 0.747151 | -0.005020 | -0.004172 | -0.002849 | +0.021373 | +0.022221 | +0.023544 |
+| Haar d4 n6 | 8 | 0.750000 | 0.704124 | 0.746013 | 0.747276 | 0.748221 | -0.003987 | -0.002724 | -0.001779 | +0.041889 | +0.043152 | +0.044097 |
+| Haar d4 n8 | 8 | 0.750000 | 0.676777 | 0.748497 | 0.748709 | 0.748973 | -0.001503 | -0.001291 | -0.001027 | +0.071720 | +0.071933 | +0.072196 |
+| piatto(3,4) | 1 | 0.788675 | 0.750000 | 0.776303 | 0.776303 | 0.776303 | -0.012372 | -0.012372 | -0.012372 | +0.026303 | +0.026303 | +0.026303 |
+| piatto(3,5) | 1 | 0.788675 | 0.723607 | 0.788675 | 0.788675 | 0.788675 | -0.000000 | -0.000000 | -0.000000 | +0.065068 | +0.065068 | +0.065068 |
+| piatto(4,5) | 1 | 0.750000 | 0.723607 | 0.744277 | 0.744277 | 0.744277 | -0.005723 | -0.005723 | -0.005723 | +0.020671 | +0.020671 | +0.020671 |
+| tetraedro d3 | 1 | 0.788675 | 0.750000 | 0.776303 | 0.776303 | 0.776303 | -0.012372 | -0.012372 | -0.012372 | +0.026303 | +0.026303 | +0.026303 |
+| SIC d3 | 1 | 0.788675 | 0.666667 | 0.788675 | 0.788675 | 0.788675 | +0.000000 | +0.000000 | +0.000000 | +0.122008 | +0.122008 | +0.122008 |
+| sbilanciato d3 n4 | 10 | 0.788675 | 0.750000 | 0.782480 | 0.786739 | 0.787926 | -0.006196 | -0.001936 | -0.000750 | +0.032480 | +0.036739 | +0.037926 |
+| sbilanciato d3 n6 | 10 | 0.788675 | 0.704124 | 0.780589 | 0.786821 | 0.788285 | -0.008087 | -0.001854 | -0.000390 | +0.076464 | +0.082697 | +0.084161 |
+stati: {'AlmostSolved': 99, 'Solved': 10} | residuo max 7.4e-08 | autov. min -4.0e-17 | max |primale-duale| 1.6e-09
+casi con eta >= eta0(d) - 1e-6: [('Haar d3 n9', 0, np.float64(0.0)), ('Haar d3 n9', 1, np.float64(0.0)), ('Haar d3 n9', 2, np.float64(0.0)), ('Haar d3 n9', 3, np.float64(0.0)), ('Haar d3 n9', 5, np.float64(0.0)), ('Haar d3 n9', 6, np.float64(0.0)), ('Haar d3 n9', 9, np.float64(0.0)), ('Haar d3 n9', 10, np.float64(0.0)), ('Haar d3 n9', 11, np.float64(0.0)), ('Haar d3 n9', 13, np.float64(0.0)), ('Haar d3 n9', 14, np.float64(0.0)), ('piatto(3,5)', 0, np.float64(-0.0)), ('SIC d3', 0, np.float64(0.0))]
+
+massimo numero di elementi mutuamente ortogonali (rango uno; servono d per una base): [('Haar d3 n4', 1), ('Haar d3 n5', 1), ('Haar d3 n6', 1), ('Haar d3 n9', 1), ('Haar d4 n5', 1), ('Haar d4 n6', 1), ('Haar d4 n8', 1), ('SIC d3', 1), ('piatto(3,4)', 1), ('piatto(3,5)', 1), ('piatto(4,5)', 1), ('sbilanciato d3 n4', 1), ('sbilanciato d3 n6', 1), ('tetraedro d3', 1)]
+tempo 1072s

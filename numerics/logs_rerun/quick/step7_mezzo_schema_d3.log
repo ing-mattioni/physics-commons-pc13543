@@ -1,0 +1,9 @@
+istanza  0 forma (3,3): eta_AB 0.788675 (+1.36e-09, mu 0.3943) optimal | eta_BA 0.788675 (+1.36e-09, mu 0.3943) optimal
+istanza  1 forma (3,3): eta_AB 0.799080 (+1.04e-02, mu 0.3995) optimal | eta_BA 0.802065 (+1.34e-02, mu 0.4010) optimal
+istanza  2 forma (3,5): eta_AB 0.788675 (+2.19e-09, mu 0.3943) optimal | eta_BA 0.788675 (+2.19e-09, mu 0.3943) optimal
+istanza  4 forma (4,4): eta_AB 0.812227 (+2.36e-02, mu 0.4061) optimal | eta_BA 0.813312 (+2.46e-02, mu 0.4067) optimal
+istanza  6 forma (5,5): eta_AB 0.826123 (+3.74e-02, mu 0.4131) optimal | eta_BA 0.825749 (+3.71e-02, mu 0.4129) optimal
+istanza  7 forma (3,4): eta_AB 0.827579 (+3.89e-02, mu 0.4138) optimal | eta_BA 0.829977 (+4.13e-02, mu 0.4150) optimal
+istanza  8 forma (5,5): eta_AB 0.841744 (+5.31e-02, mu 0.4209) optimal | eta_BA 0.843744 (+5.51e-02, mu 0.4219) optimal
+istanza  9 forma (3,4): eta_AB 0.799569 (+1.09e-02, mu 0.3998) optimal | eta_BA 0.800385 (+1.17e-02, mu 0.4002) optimal
+S=False mu_fisso=True  minimo: 0.788675  eta0: 0.788675

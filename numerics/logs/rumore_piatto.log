@@ -1,0 +1,19 @@
+validation: MUB d=3 eta_flat=0.788675 (eta0 0.788675)
+d=3 (3,3): eta_flat-eta0 min -0.0012 med +0.0006 | negatives 2/8 | eta_jm-eta0 min +0.0080 | jm-flat max 0.0243
+d=3 (3,4): eta_flat-eta0 min +0.0015 med +0.0050 | negatives 0/8 | eta_jm-eta0 min +0.0077 | jm-flat max 0.0261
+d=3 (4,4): eta_flat-eta0 min +0.0068 med +0.0207 | negatives 0/8 | eta_jm-eta0 min +0.0194 | jm-flat max 0.0228
+d=3 (4,5): eta_flat-eta0 min +0.0132 med +0.0248 | negatives 0/8 | eta_jm-eta0 min +0.0319 | jm-flat max 0.0203
+d=3 (5,5): eta_flat-eta0 min +0.0162 med +0.0221 | negatives 0/8 | eta_jm-eta0 min +0.0298 | jm-flat max 0.0161
+d=3 (6,6): eta_flat-eta0 min +0.0233 med +0.0324 | negatives 0/8 | eta_jm-eta0 min +0.0361 | jm-flat max 0.0170
+d=3 (9,9): eta_flat-eta0 min +0.0459 med +0.0598 | negatives 0/8 | eta_jm-eta0 min +0.0601 | jm-flat max 0.0218
+d=3 (4,9): eta_flat-eta0 min +0.0200 med +0.0293 | negatives 0/8 | eta_jm-eta0 min +0.0398 | jm-flat max 0.0200
+kappa(A) d=3 n=4: min 1.700 max 1.958
+kappa(A) d=3 n=5: min 1.537 max 1.864
+kappa(A) d=3 n=6: min 1.302 max 1.697
+kappa(A) d=3 n=7: min 1.284 max 1.616
+kappa(A) d=3 n=9: min 1.129 max 1.459
+kappa(A) d=3 n=12: min 1.152 max 1.289
+d=4 (4,4): eta_flat-eta0 min -0.0051 med -0.0016 | negatives 4/4 | eta_jm-eta0 min +0.0188
+d=4 (5,5): eta_flat-eta0 min +0.0012 med +0.0041 | negatives 0/4 | eta_jm-eta0 min +0.0204
+d=4 (6,6): eta_flat-eta0 min +0.0078 med +0.0131 | negatives 0/4 | eta_jm-eta0 min +0.0293
+d=4 (8,8): eta_flat-eta0 min +0.0278 med +0.0309 | negatives 0/4 | eta_jm-eta0 min +0.0569

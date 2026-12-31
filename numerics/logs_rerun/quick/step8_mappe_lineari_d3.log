@@ -1,0 +1,5 @@
+d=3 n=4 modo=dec eta0=0.788675
+base: eta=0.788675 optimal
+istanza  0: eta=0.785287 (-3.39e-03) optimal_inaccurate
+istanza  1: eta=0.781559 (-7.12e-03) optimal_inaccurate
+minimo: 0.7815593186293011 eta0: 0.7886751345948129

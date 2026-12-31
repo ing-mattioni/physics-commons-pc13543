@@ -1,4 +1,4 @@
-"""Exact-arithmetic checks for the note "Jointly measurable noise: a bound for
+"""Exact-arithmetic checks for the note "Jointly measurable noise: bounds for
 general measurements".
 
 Standard library only.  Every PASS/FAIL decision uses exact rational,
@@ -263,6 +263,27 @@ def d_operator(d, c2, P, Q, acPQ, coeff=1):
     return add(sc(1 - c2, eye(d)), sc(-1, P), sc(-1, Q), sc(coeff, acPQ))
 
 
+def residual_constants(d, r):
+    """g, eta_r, rho_r of Proposition 5."""
+    g = 1 / F(2 * d + 4 * r + 2 * r * r)
+    return g, g * (d + 1 + 4 * r + (1 + F(1, d)) * r * r), g * r * r * F(d - 1, d)
+
+
+def check_residual(d, t, r, A, B, CA, CB, Grow, Gcol, ck):
+    """V15a and its control V16c on one instance and one value of r."""
+    g, eta, rho = residual_constants(d, r)
+    I = eye(d)
+    ck["V15n"].that(eta + g * (d - 1) + rho == 1 and eta > 0 and 0 <= rho < 1, t)
+    for X, C, sums, k1, k2 in ((A, CB, Grow, "V15r", "V15p"), (B, CA, Gcol, "V15c", "V15q")):
+        ck[k2].that(same(weighted(X, C), sc(d - 1, I)), t)
+        for a, (w, P) in enumerate(X):
+            def split(rh):
+                return add(sc(eta * w, P), sc(g * w, sub(I, P)), sc(rh * w / (d - 1), C[a]))
+            ck[k1].that(same(sums[a], split(rho)), f"{t} outcome {a}")
+            if r > 0:  # at r = 0, rho = 0 and the corruption changes nothing
+                ck["V16c"].that(not same(sums[a], split(F(101, 100) * rho)), f"{t} not detected at {a}")
+
+
 def check_instance(d, tag, A, B, ck):
     I = eye(d)
     NA, NB = range(len(A)), range(len(B))
@@ -311,6 +332,8 @@ def check_instance(d, tag, A, B, ck):
         ck["V6"].that(same(weighted(A, CB), sc(d - 1, I)), f"{tag} sum_a C^B_a")
         ck["V6"].that(same(weighted(A, [D[a][b] for a in NA]), sc(d - 2, sub(I, Q))),
                       f"{tag} sum_a D_a{b}")
+
+    check_dfk_noise(d, tag, A, B, c2, AC, D, CA, CB, ck)
 
     for r in r_values(d):
         t = f"{tag} r={r}"
@@ -363,9 +386,11 @@ def check_instance(d, tag, A, B, ck):
             for a in NA:
                 ck["V9a"].that(not same(sub(Grow[a], add(*Hbad[a])), sc(eta * A[a][0], A[a][1])),
                                f"{t} not detected in row {a}")
+        check_residual(d, t, r, A, B, CA, CB, Grow, [add(*col) for col in zip(*G)], ck)
 
 
-def run_general():
+def run_general(late):
+    """late: checks of V15a, V16c, V17 and V18(iv), filled here and printed after V14."""
     rng = random.Random(SEED)
     controls = {k: Check(lbl) for k, lbl in (
         ("V9a", "V9a control: 101/100 y1 breaks the row identity"),
@@ -381,7 +406,7 @@ def run_general():
               + " (last: A = B = basis); r = " + ", ".join(map(str, r_values(d))))
         ck = {k: Check(f"{k} d={d} {v}") for k, v in labels.items()}
         for i, (A, B) in enumerate(inst):
-            check_instance(d, f"d={d} pair {i} ({len(A)},{len(B)})", A, B, {**ck, **controls})
+            check_instance(d, f"d={d} pair {i} ({len(A)},{len(B)})", A, B, {**ck, **controls, **late})
         for c in ck.values():
             c.close()
     return controls
@@ -794,9 +819,538 @@ def run_povm_control(rng, control):
         control.that(any(fails), f"instance {i} not detected at any a")
 
 
+# ------------------------- V13-V14, a projective measurement with k outcomes and its compressions
+def check_mixed_povm(d, tag, B, c):
+    """B = list of (terms, matrix): a POVM whose elements are positive sums of rank-one projectors."""
+    c.that(same(add(*(M for _, M in B)), eye(d)), f"{tag} sum = I")
+    for b, (terms, M) in enumerate(B):
+        for j, (w, R) in enumerate(terms):
+            c.that(w > 0 and same(dag(R), R) and same(mul(R, R), R) and tr(R) == GQ(1),
+                   f"{tag} element {b} term {j}")
+        c.that(same(add(*(sc(w, R) for w, R in terms)), M), f"{tag} element {b} is the sum of its terms")
+
+
+def check_blocks(N, tag, E, c):
+    """E_1, ..., E_k: Hermitian, mutually orthogonal projectors (zero allowed) of sum I."""
+    c.that(same(add(*E), eye(N)), f"{tag} sum E = I")
+    for a, X in enumerate(E):
+        c.that(same(dag(X), X), f"{tag} E_{a} Hermitian")
+        for b in range(a, len(E)):
+            c.that(same(mul(X, E[b]), X if a == b else zeros(N)), f"{tag} E_{a} E_{b}")
+
+
+def lemma3_parents(k, N, E, Fm):
+    """G~ and H~ of Lemma 3, entries in Q(i)(sqrt k); H~ also as its pair sums S over Q(i),
+    H~ = gamma_k / (k-2) S."""
+    r, gam, _ = constants(k)
+    I, Fl, G = lift(eye(N), k), [lift(M, k) for M in Fm], []
+    for X in E:
+        K = add(I, sc(r, lift(X, k)))
+        G.append([sc(gam, mul(mul(K, M), K)) for M in Fl])
+    S = pair_sums([(F(1), X) for X in E], Fm)
+    return G, h_ops(k, S, gam, k - 2), S
+
+
+def check_identities(k, tag, A, Bm, G, H, ck):
+    """Row and column identities with eta0(k), sum G = I, sum H = (1-eta0(k)) I; returns the row sums."""
+    _, _, eta0 = constants(k)
+    I = lift(eye(len(Bm[0])), k)
+    (Grow, Gcol), (Hrow, Hcol) = rows_cols(G), rows_cols(H)
+    for a, M in enumerate(A):
+        ck["row"].that(same(sub(Grow[a], Hrow[a]), sc(eta0, lift(M, k))), f"{tag} a={a}")
+    for b, M in enumerate(Bm):
+        ck["col"].that(same(sub(Gcol[b], Hcol[b]), sc(eta0, lift(M, k))), f"{tag} b={b}")
+    ck["tot"].that(same(add(*Grow), I), f"{tag} sum G")
+    ck["tot"].that(same(add(*Hrow), sc(QS(1, 0, k) - eta0, I)), f"{tag} sum H")
+    return Grow, Hrow
+
+
+def check_constants(k, tag, c):
+    r, gam, eta0 = constants(k)
+    c.that(r * r == k and gam * r * (r + 1) * 2 == 1 and eta0 * r * 2 == r + 1
+           and surely_positive(gam), f"{tag} r, gamma_k, eta0(k)")
+
+
+# k: (sizes of the k groups, pooled rank-one POVMs of F, group sizes of F except the last)
+BLOCKS = {3: [((1, 2, 0), (3, 3), (1, 2)), ((1, 1, 2), (4, 5), (3, 1, 2)), ((1, 2, 4), (7,), (1, 2))],
+          4: [((1, 1, 0, 1), (3, 4), (2, 1)), ((2, 0, 1, 1), (4, 4), (1, 3)), ((1, 2, 1, 2), (6, 6), (4, 1))],
+          5: [((1, 1, 0, 1, 1), (4, 5), (1, 2)), ((1, 1, 1, 1, 1), (5, 5), (4, 1)), ((2, 1, 1, 1, 2), (7,), (3, 1))],
+          6: [((1, 1, 1, 0, 1, 1), (5, 5), (2, 1)), ((1, 1, 1, 1, 1, 1), (6, 6), (1, 5)),
+              ((1, 2, 1, 1, 1, 1), (7,), (1, 4))]}
+
+
+def run_blocks(rng):
+    labels = {"val": "E orthogonal projectors of sum I; F_b = sum of positive multiples of rank-one projectors",
+              "her": "K = I + sqrt(k) E_a and E_c - E_c' Hermitian (G~, H~ are sums of K F_b K^dagger, coefficients > 0)",
+              "row": "sum_b (G~ - H~) = eta0(k) E_a", "row2": "sum_b H~ = gamma_k (I - E_a)",
+              "col": "sum_a (G~ - H~) = eta0(k) F_b",
+              "col2": "sum_a H~ = gamma_k (k sum_c E_c F_b E_c - F_b)", "tot": "sum G~ = I; sum H~ = (1-eta0(k)) I"}
+    for k, plans in BLOCKS.items():
+        ck = {x: Check(f"V13 k={k} {v}") for x, v in labels.items()}
+        text = []
+        for i, (sizes, fam, groups) in enumerate(plans):
+            assert len(sizes) == k
+            N = sum(sizes)
+            basis, E = [P for _, P in random_povm(N, N, rng)], []
+            for m in sizes:
+                E.append(add(zeros(N), *basis[:m]))
+                basis = basis[m:]
+            Fx = grouped_povm(N, fam, groups, rng)
+            Fm, tag = [M for _, M in Fx], f"k={k} instance {i} (N={N})"
+            text.append(f"N={N} {'+'.join(map(str, sizes))} ({','.join(str(rank(M)) for M in Fm)})")
+            check_constants(k, tag, ck["val"])
+            check_blocks(N, tag, E, ck["val"])
+            check_mixed_povm(N, f"{tag} F", Fx, ck["val"])
+            for K in [add(eye(N), X) for X in E] + [sub(X, Y) for X, Y in combinations(E, 2)]:
+                ck["her"].that(same(dag(K), K), tag)
+            G, H, _ = lemma3_parents(k, N, E, Fm)
+            _, Hrow = check_identities(k, tag, E, Fm, G, H, ck)
+            (_, Hcol), (_, gam, _) = rows_cols(H), constants(k)
+            for a, X in enumerate(E):
+                ck["row2"].that(same(Hrow[a], sc(gam, lift(sub(eye(N), X), k))), f"{tag} a={a}")
+            for b, M in enumerate(Fm):
+                pinched = add(*(mul(mul(X, M), X) for X in E))
+                ck["col2"].that(same(Hcol[b], sc(gam, lift(sub(sc(k, pinched), M), k))), f"{tag} b={b}")
+        print(f"V13 k={k}: dimension, ranks of the E_a, (ranks of the F_b): " + "; ".join(text))
+        for c in ck.values():
+            c.close()
+
+
+# (d, sizes of the k groups of the standard basis of C^N)
+DILATIONS = [(2, (1, 1, 1)), (2, (2, 1, 1, 1)), (2, (1, 1, 1, 1, 1)),
+             (3, (2, 2, 1)), (3, (2, 3, 0)), (3, (1, 1, 1, 2)), (3, (1, 1, 1, 1, 1, 1)),
+             (4, (3, 1, 2)), (4, (1, 2, 1, 1)), (4, (2, 1, 1, 1, 1)), (4, (1, 1, 1, 1, 1, 1)),
+             (5, (3, 2, 1)), (5, (2, 2, 1, 1)), (5, (2, 1, 1, 1, 1)), (5, (1, 2, 1, 1, 1, 1))]
+
+
+def closed_forms(d, k, A, Bm, mu, r=None, with_mu=True):
+    """G of Proposition 4 on C^d (r and the mu term can be changed for the controls)."""
+    r0, gam, _ = constants(k)
+    r, out = r0 if r is None else r, []
+    for X in A:
+        K, X2 = add(lift(eye(d), k), sc(r, lift(X, k))), sub(X, mul(X, X))
+        out.append([sc(gam, add(mul(mul(K, lift(M, k)), K), lift(sc(k * m if with_mu else 0, X2), k)))
+                    for M, m in zip(Bm, mu)])
+    return out
+
+
+def closed_pair_sums(A, Bm, mu):
+    """Sums over c < c', both different from a, of the brackets in H of Proposition 4, over Q(i)."""
+    T = {}
+    for c, e in combinations(range(len(A)), 2):
+        X = sub(A[c], A[e])
+        R = sub(add(A[c], A[e]), mul(X, X))
+        T[c, e] = [add(mul(mul(X, M), X), sc(m, R)) for M, m in zip(Bm, mu)]
+    return [[add(*(T[ce][b] for ce in T if a not in ce)) for b in range(len(Bm))] for a in range(len(A))]
+
+
+def check_dilation(d, sizes, B, rng, ck, ctl):
+    k, N = len(sizes), sum(sizes)
+    tag = f"d={d} k={k} N={N}"
+    V = [row[:d] for row in random_unitary(N, rng)]
+    Vd = dag(V)
+    Pc = sub(eye(N), mul(V, Vd))  # projector onto the complement of the range of V
+    of = [a for a, m in enumerate(sizes) for _ in range(m)]
+    E = [[[GQ(int(i == j and of[i] == a)) for j in range(N)] for i in range(N)] for a in range(k)]
+    A, Bm = [mul(mul(Vd, X), V) for X in E], [M for _, M in B]
+    mu = [real(tr(M)) / d for M in Bm]
+
+    # (0) the data
+    check_constants(k, tag, ck["val"])
+    check_blocks(N, tag, E, ck["val"])
+    check_mixed_povm(d, f"{tag} B", B, ck["val"])
+    ck["val"].that(same(mul(Vd, V), eye(d)), f"{tag} V isometry")
+    ck["val"].that(same(mul(Pc, Pc), Pc) and same(dag(Pc), Pc), f"{tag} I - VV^dagger projector")
+    ck["val"].that(same(add(*A), eye(d)), f"{tag} sum A = I")
+    ck["val"].that(min(mu) > 0 and sum(mu) == 1, f"{tag} mu")
+    sharp = [same(mul(X, X), X) for X in A]
+    ck["val"].that(not all(sharp), f"{tag} A not projective")
+
+    # (i) F and the compressions
+    Fm = [add(mul(mul(V, M), Vd), sc(m, Pc)) for M, m in zip(Bm, mu)]
+    ck["F"].that(same(add(*Fm), eye(N)), f"{tag} sum F = I")
+    for b, (terms, M) in enumerate(B):
+        up = [(w, mul(mul(V, R), Vd)) for w, R in terms]
+        ck["F"].that(all(same(mul(R, R), R) and same(dag(R), R) and tr(R) == GQ(1) for _, R in up)
+                     and same(add(sc(mu[b], Pc), *(sc(w, R) for w, R in up)), Fm[b]),
+                     f"{tag} F_{b} is a positive sum of projectors")
+        ck["F"].that(same(mul(mul(Vd, Fm[b]), V), M), f"{tag} V^dagger F_{b} V = B_{b}")
+    _, gam, eta0 = constants(k)
+    Gt, _, St = lemma3_parents(k, N, E, Fm)
+    G, H = closed_forms(d, k, A, Bm, mu), h_ops(k, closed_pair_sums(A, Bm, mu), gam, k - 2)
+    VL, VdL = lift(V, k), lift(Vd, k)
+    Hc = h_ops(k, [[mul(mul(Vd, M), V) for M in row] for row in St], gam, k - 2)
+    for a in range(k):
+        for b in range(len(B)):
+            ck["cG"].that(same(mul(mul(VdL, Gt[a][b]), VL), G[a][b]), f"{tag} G_{a},{b}")
+            ck["cH"].that(same(Hc[a][b], H[a][b]), f"{tag} H_{a},{b}")
+
+    # (ii) the defects are squares
+    for a, X in enumerate(A):
+        W = mul(mul(Pc, E[a]), V)
+        ck["W"].that(same(mul(dag(W), W), sub(X, mul(X, X))), f"{tag} A_{a} - A_{a}^2")
+    for c, e in combinations(range(k), 2):
+        W, X = mul(mul(Pc, sub(E[c], E[e])), V), sub(A[c], A[e])
+        ck["W"].that(same(mul(dag(W), W), sub(add(A[c], A[e]), mul(X, X))), f"{tag} pair {c},{e}")
+
+    # (iii) marginals on C^d
+    _, Hrow = check_identities(k, tag, A, Bm, G, H, ck)
+
+    # V16a, V16b
+    bad, _ = rows_cols(closed_forms(d, k, A, Bm, mu, r=QS(F(1, 10), 1, k)))
+    for a, X in enumerate(A):
+        if not same(X, zeros(d)):  # for A_a = 0 the value of r does not matter
+            ctl["a"].that(not same(sub(bad[a], Hrow[a]), sc(eta0, lift(X, k))), f"{tag} not detected at a={a}")
+    bad, _ = rows_cols(closed_forms(d, k, A, Bm, mu, with_mu=False))
+    for a, X in enumerate(A):
+        found = not same(sub(bad[a], Hrow[a]), sc(eta0, lift(X, k)))
+        ctl["b"].that(found == (not sharp[a]), f"{tag} a={a}")
+    return A
+
+
+def run_dilations(rng, ctl):
+    labels = {"val": "V isometry, E standard blocks, A = V^dagger E V POVM and not projective, B POVM, mu weights",
+              "F": "(i) F_b = V B_b V^dagger + mu_b (I - VV^dagger) is a POVM and compresses to B_b",
+              "cG": "(i) G_ab = V^dagger G~_ab V", "cH": "(i) H_ab = V^dagger H~_ab V",
+              "W": "(ii) A_a - A_a^2 and A_c + A_c' - (A_c - A_c')^2 are squares W^dagger W",
+              "row": "(iii) sum_b (G - H) = eta0(k) A_a", "col": "(iii) sum_a (G - H) = eta0(k) B_b",
+              "tot": "(iii) sum G = I; sum H = (1-eta0(k)) I"}
+    for d in (2, 3, 4, 5):
+        ck, text = {x: Check(f"V14 d={d} {v}") for x, v in labels.items()}, []
+        for sizes in [s for e, s in DILATIONS if e == d]:
+            B = grouped_povm(d, (d, d + 1), (1, 2) if d < 4 else (1, 3), rng)
+            A = check_dilation(d, sizes, B, rng, ck, ctl)
+            text.append(f"k={len(A)} N={sum(sizes)} ({','.join(str(rank(M)) for M in A)}|"
+                        f"{','.join(str(rank(M)) for _, M in B)})")
+        print(f"V14 d={d}: outcomes, dilation, (ranks of the A_a|ranks of the B_b): " + "; ".join(text))
+        for c in ck.values():
+            c.close()
+
+
+# ------------------------------------------------------------------- V15-V16, Proposition 5
+LATE = {"V15r": "V15a d=3,4,5: sum_b G = eta_r A_a + g alpha_a (I-P_a) + rho_r alpha_a C^B_a/(d-1)",
+        "V15c": "V15a d=3,4,5: sum_a G = eta_r B_b + g beta_b (I-Q_b) + rho_r beta_b C^A_b/(d-1)",
+        "V15p": "V15a d=3,4,5: sum_a alpha_a C^B_a = (d-1) I",
+        "V15q": "V15a d=3,4,5: sum_b beta_b C^A_b = (d-1) I",
+        "V15n": "V15a d=3,4,5: eta_r + g(d-1) + rho_r = 1, eta_r > 0, 0 <= rho_r < 1",
+        "V16c": "V16c control: 101/100 rho_r breaks the identities of V15a (r > 0)"}
+
+
+def pmul(p, q):
+    """Product of two polynomials given by their coefficients, constant term first."""
+    out = [F(0)] * (len(p) + len(q) - 1)
+    for i, x in enumerate(p):
+        for j, y in enumerate(q):
+            out[i + j] += x * y
+    return out
+
+
+def pdiff(p):
+    return [i * x for i, x in enumerate(p)][1:]
+
+
+def run_residual_constants():
+    # (b)
+    c = Check("V15b d=3..12: (eta_r - rho_r)/(1 - rho_r) = (d(d+1)+4dr+2r^2)/(2d^2+4dr+(d+1)r^2), nine values of r")
+    for d in range(3, 13):  # both sides have degree at most 2 over 2 in r: more than 4 points fix the identity
+        for r in (F(0), F(1, 3), F(1), F(13, 10), F(3, 2), F(2), F(7, 2), F(5), F(-1, 2)):
+            _, eta, rho = residual_constants(d, r)
+            c.that((eta - rho) / (1 - rho) == (d * (d + 1) + 4 * d * r + 2 * r * r)
+                   / (2 * d * d + 4 * d * r + (d + 1) * r * r), f"d={d} r={r}")
+    c.close()
+    c = Check("V15b d=3, exact in Q(sqrt 13): r^2+r-3 = 0; value = (9+5r)/(15+4r) = (1+sqrt 13)/6")
+    s = QS(0, 1, 13)
+    r, target = (s - 1) * F(1, 2), (s + 1) * F(1, 6)
+    c.that(r * r + r - 3 == 0, "root")
+    c.that((r * r * 2 + r * 12 + 12) * (r * r * 4 + r * 12 + 18).inv() == target, "f_3(r)")
+    c.that((r * 5 + 9) * (r * 4 + 15).inv() == target, "(9+5r)/(15+4r)")
+    c.close()
+
+    # (c)
+    names = {"n": "V15c d=3..200: numerator of f_d' = 2d(d-1)(2d-(d-1)r-2r^2), coefficient by coefficient",
+             "s": "V15c d=3..200: exact in Q(sqrt(d^2+14d+1)): r*_d is a root and f_d(r*_d) = (2d+2r*)/(2d+(d+1)r*)",
+             "m": "V15c d=3..200: r*_d > 0, the other root < 0 and f_d' > 0 at r = 0 (r*_d is the maximum on r >= 0)",
+             "<": "V15c d=4..200: f_d(r*_d) < eta_star(d)",
+             "3": "V15c d=3: eta_star(3) < f_3(r*_3) = (1+sqrt 13)/6 < eta0(3)"}
+    ck, table = {k: Check(v) for k, v in names.items()}, []
+    for d in range(3, 201):
+        t = f"d={d}"
+        num, den = [F(d * (d + 1)), F(4 * d), F(2)], [F(2 * d * d), F(4 * d), F(d + 1)]
+        lhs = [x - y for x, y in zip(pmul(pdiff(num), den), pmul(num, pdiff(den)))]
+        rhs = [2 * d * (d - 1) * F(x) for x in (2 * d, 1 - d, -2, 0)]
+        ck["n"].that(lhs == rhs, t)
+
+        n = d * d + 14 * d + 1
+        R = (QS(0, 1, n) - (d - 1)) * F(1, 4)
+        val = (R * R * num[2] + R * num[1] + num[0]) * (R * R * den[2] + R * den[1] + den[0]).inv()
+        ck["s"].that(R * R * 2 + R * (d - 1) - 2 * d == 0
+                     and val == (R * 2 + 2 * d) * (R * (d + 1) + 2 * d).inv(), t)
+
+        rs, rd = (root(n) - (d - 1)) * F(1, 4), d * (root(4 * d + 5) - 1) / F(2 * (d + 1))
+        other = (iv(-(d - 1)) - root(n)) * F(1, 4)
+        ck["m"].that(rs.lo > 0 and other.hi < 0 and rhs[0] > 0, t)
+        best = (2 * d + 2 * rs) / (2 * d + (d + 1) * rs)
+        estar = (2 * d * d + (d * d + 1) * rd) / (2 * d * d * (1 + rd))
+        eta0 = (iv(1) / root(d) + 1) * F(1, 2)
+        if d > 3:
+            ck["<"].that(best.hi < estar.lo, t)
+        else:
+            v13 = (root(13) + 1) * F(1, 6)
+            ck["3"].that(val == QS(F(1, 6), F(1, 12), 52), f"{t} exact value, sqrt 52 = 2 sqrt 13")
+            ck["3"].that(estar.hi < v13.lo and v13.hi < eta0.lo, f"{t} (1+sqrt 13)/6")
+            ck["3"].that(estar.hi < best.lo and best.hi < eta0.lo, f"{t} f_3")
+        if d < 10:
+            table.append((d, rs, best, estar, eta0))
+    for c in ck.values():
+        c.close()
+    print("   d       r*_d    f_d(r*_d)   eta_star       eta0")
+    for d, *x in table:
+        print(f"{d:4d}   " + "   ".join(decimals(v, 6) for v in x))
+
+
+# ------------------------------------------------------------- V17-V18, flat noise (Proposition 6)
+LATE2 = {"V17d": "V17 d=3,4,5: T(P_a,Q_b) = D_ab on the instances of V1-V6",
+         "V18r": "V18(iv) d=3,4,5: G of [DFK] (60) minus eta0 A leaves (gamma/2) alpha_a [I-2P_a+d Phi_B(P_a)], trace gamma alpha_a (d-1)",
+         "V18c": "V18(iv) d=3,4,5: mirror image, noise on B",
+         "V18f": "V18(iv) d=3,4,5: tr(M)I/(d-1) - M = (gamma/2) alpha_a [I+2P_a-d Phi_B(P_a)], the flatness condition of Section 9, and mirror"}
+
+
+def ident(M):
+    """Identity matrix with entries in the same field as M."""
+    z = M[0][0] * 0
+    return [[z + 1 if i == j else z for j in range(len(M))] for i in range(len(M))]
+
+
+def t_map(X, Y):
+    """T(X,Y) = (trX trY - trXY) I - trY X - trX Y + {X,Y}."""
+    x, y, XY = tr(X), tr(Y), mul(X, Y)
+    return add(sc(x * y - tr(XY), ident(X)), sc(y * -1, X), sc(x * -1, Y), XY, mul(Y, X))
+
+
+def check_dfk_noise(d, tag, A, B, c2, AC, D, CA, CB, ck):
+    """V17 (T on projectors) and V18(iv), entries in Q(i)(sqrt d), r = sqrt d."""
+    NA, NB, I = range(len(A)), range(len(B)), eye(d)
+    r, gam, eta0 = constants(d)
+    half = gam * F(1, 2)
+    G = []
+    for a in NA:
+        row = []
+        for b in NB:
+            ck["V17d"].that(same(t_map(A[a][1], B[b][1]), D[a][b]), f"{tag} {a},{b}")
+            U = add(lift(add(A[a][1], sc(d * c2[a][b], B[b][1])), d), sc(r, lift(AC[a][b], d)))
+            V = add(lift(add(B[b][1], sc(d * c2[a][b], A[a][1])), d), sc(r, lift(AC[a][b], d)))
+            row.append(sc(half * A[a][0] * B[b][0], add(U, V)))
+        G.append(row)
+    Grow, Gcol = rows_cols(G)
+    for key, X, sums, C in (("V18r", A, Grow, CB), ("V18c", B, Gcol, CA)):
+        for a, (w, P) in enumerate(X):
+            M = sub(sums[a], sc(eta0 * w, lift(P, d)))
+            dphi = add(C[a], P)  # d Phi_B(P_a), respectively d Phi_A(Q_b)
+            ck[key].that(same(M, sc(half * w, lift(add(I, sc(-2, P), dphi), d)))
+                         and tr(M) == gam * w * (d - 1), f"{tag} outcome {a}")
+            ck["V18f"].that(same(sub(sc(gam * w, lift(I, d)), M), sc(half * w, lift(sub(add(I, sc(2, P)), dphi), d))),
+                            f"{tag} {key} outcome {a}")
+
+
+def flatten(B, d):
+    """The flat POVM (tr(X) I - X)/(d-1) of a POVM X given as a list of (terms, matrix)."""
+    return [sc(F(1, d - 1), sub(sc(tr(M), eye(d)), M)) for _, M in B]
+
+
+def run_flat(rng):
+    labels = {"val": "M', N' are POVMs, elements = positive sums of rank-one projectors",
+              "sum": "sum_b T(X,N'_b) = (d-2)(tr(X) I - X) for random Hermitian X",
+              "inv": "M, N are POVMs and M'_a = tr(M_a) I - (d-1) M_a, N'_b = tr(N_b) I - (d-1) N_b",
+              "pos": "T(M'_a,N'_b) = sum of positive multiples of D = T(R,S), D^2 = (1-c2) D, 0 <= c2 <= 1",
+              "row": "Lemma 4: sum_b H = M_a", "col": "Lemma 4: sum_a H = N_b"}
+    for d in (3, 4, 5):
+        ck, text = {x: Check(f"V17 d={d} {v}") for x, v in labels.items()}, []
+        for i, (fa, ga, fb, gb) in enumerate((((d,), (1,), (d + 1,), (2,)),
+                                              ((d + 1,), (1, 2), (d, d), (1, 2, d - 1)))):
+            Mx, Nx = grouped_povm(d, fa, ga, rng), grouped_povm(d, fb, gb, rng)
+            tag = f"d={d} instance {i}"
+            text.append("|".join(",".join(str(rank(X)) for _, X in P) for P in (Mx, Nx)))
+            check_mixed_povm(d, f"{tag} M'", Mx, ck["val"])
+            check_mixed_povm(d, f"{tag} N'", Nx, ck["val"])
+            for j in range(4):
+                X = zeros(d)
+                for p in range(d):
+                    X[p][p] = GQ(F(rng.randint(-9, 9), rng.randint(1, 4)))
+                    for q in range(p + 1, d):
+                        z = GQ(F(rng.randint(-9, 9), rng.randint(1, 4)), F(rng.randint(-9, 9), rng.randint(1, 4)))
+                        X[p][q], X[q][p] = z, z.conj()
+                ck["sum"].that(same(add(*(t_map(X, Y) for _, Y in Nx)), sc(d - 2, sub(sc(tr(X), eye(d)), X))),
+                               f"{tag} X{j}")
+            M, N = flatten(Mx, d), flatten(Nx, d)
+            for P, Px in ((M, Mx), (N, Nx)):
+                ck["inv"].that(same(add(*P), eye(d)), f"{tag} sum = I")
+                for a, X in enumerate(P):
+                    ck["inv"].that(same(sub(sc(tr(X), eye(d)), sc(d - 1, X)), Px[a][1]), f"{tag} element {a}")
+            Ts = [[t_map(X, Y) for _, Y in Nx] for _, X in Mx]
+            for a, (ta, _) in enumerate(Mx):
+                for b, (tb, _) in enumerate(Nx):
+                    parts = []
+                    for v, R in ta:
+                        for w, S in tb:
+                            c2, T = real(tr(mul(R, S))), t_map(R, S)
+                            ck["pos"].that(v * w > 0 and 0 <= c2 <= 1 and same(dag(T), T)
+                                           and same(mul(T, T), sc(1 - c2, T)), f"{tag} term of {a},{b}")
+                            parts.append(sc(v * w, T))
+                    ck["pos"].that(same(add(*parts), Ts[a][b]), f"{tag} T_{a},{b}")
+            H = [[sc(F(1, (d - 1) * (d - 2)), T) for T in row] for row in Ts]
+            Hrow, Hcol = rows_cols(H)
+            for a, X in enumerate(M):
+                ck["row"].that(same(Hrow[a], X), f"{tag} a={a}")
+            for b, X in enumerate(N):
+                ck["col"].that(same(Hcol[b], X), f"{tag} b={b}")
+        print(f"V17 d={d}: ranks of the elements (M'|N'): " + "; ".join(text))
+        for c in ck.values():
+            c.close()
+
+
+def flat_family(d, A, Bm, u, u2):
+    """x^2, N'_b and the operators G_ab, H_ab of Proposition 6(a), without positivity claims.  Entries of A
+    and B in one field of this file; u and u2 = u^2 rational."""
+    I, x2 = ident(Bm[0]), 1 / F(d + 2 * u + u2)
+    Np = [add(sc(tr(M), I), sc(u2 - d + 1, M), sc(-u2, phi(A, M))) for M in Bm]
+    G, H = [], []
+    for w, P in A:
+        K = add(I, sc(F(u), P))
+        G.append([sc(x2 * w, mul(mul(K, M), K)) for M in Bm])
+        H.append([sc(x2 * w / (d - 2), t_map(P, X)) for X in Np])
+    return x2, Np, G, H
+
+
+def check_flat_identities(d, tag, A, Bm, u, ck):
+    x2, Np, G, H = flat_family(d, A, Bm, u, u * u)
+    I, val = ident(Bm[0]), x2 * (1 + u) ** 2
+    ck["N"].that(same(add(*Np), I), f"{tag} sum N'")
+    for b, M in enumerate(Bm):
+        ck["N"].that(tr(Np[b]) == tr(M), f"{tag} tr N'_{b}")
+    (Grow, Gcol), (Hrow, Hcol) = rows_cols(G), rows_cols(H)
+    for a, (w, P) in enumerate(A):
+        ck["row"].that(same(sub(Grow[a], Hrow[a]), sc(val * w, P)), f"{tag} a={a}")
+        ck["row"].that(same(Hrow[a], sc(x2 * w, sub(I, P))), f"{tag} sum_b H, a={a}")
+    for b, M in enumerate(Bm):
+        ck["col"].that(same(sub(Gcol[b], Hcol[b]), sc(val, M)), f"{tag} b={b}")
+    ck["tot"].that(same(add(*Grow), I), f"{tag} sum G")
+    ck["tot"].that(same(add(*Hrow), sc(1 - val, I)), f"{tag} sum H")
+    return x2, val, Np
+
+
+def hesse_sic():
+    """Nine vectors (0,1,-1)/sqrt 2 under cyclic shifts and phases diag(1,w^k,w^2k); weights 1/3."""
+    w = QS(F(-1, 2), GQ(0, F(1, 2)), 3)  # exp(2 pi i/3)
+    one, zero, out = QS(1, 0, 3), QS(0, 0, 3), []
+    pw = [one, w, w * w]
+    for s in range(3):
+        for k in range(3):
+            v = [zero] * 3
+            v[(1 + s) % 3], v[(2 + s) % 3] = one, one * -1
+            v = [pw[(j * k) % 3] * x for j, x in enumerate(v)]
+            out.append((F(1, 3), sc(F(1, 2), ketbra(v, v))))
+    return out
+
+
+def four_bases():
+    """Computational basis and the bases with entries w^(m i^2 + k i)/sqrt 3, m = 0,1,2; weights 1/4."""
+    w = QS(F(-1, 2), GQ(0, F(1, 2)), 3)
+    pw = [QS(1, 0, 3), w, w * w]
+    out = [(F(1, 4), lift(P, 3)) for _, P in comp_basis(3)]
+    for m in range(3):
+        for k in range(3):
+            v = [pw[(m * i * i + k * i) % 3] for i in range(3)]
+            out.append((F(1, 4), sc(F(1, 3), ketbra(v, v))))
+    return out
+
+
+def run_prop6(rng):
+    # (i)
+    labels = {"val": "A rank-one POVM, B POVM of mixed ranks", "N": "sum N'_b = I, tr N'_b = tr B_b",
+              "row": "sum_b (G-H) = x^2(1+u)^2 A_a; sum_b H = x^2 alpha_a (I-P_a)",
+              "col": "sum_a (G-H) = x^2(1+u)^2 B_b", "tot": "sum G = I; sum H = (1-x^2(1+u)^2) I"}
+    us = (F(0), F(1, 2), F(1), F(17, 10), F(5, 2))
+    for d in (3, 4, 5):
+        ck, text = {x: Check(f"V18(i) d={d} {v}") for x, v in labels.items()}, []
+        for i, (n, fam, groups) in enumerate(((d + 1, (d, d + 1), (1, 2)), (d + 2, (d + 1,), (2, 1)))):
+            A, B = random_povm(n, d, rng), grouped_povm(d, fam, groups, rng)
+            tag = f"d={d} instance {i}"
+            check_mixed_povm(d, f"{tag} A", [([(w, P)], sc(w, P)) for w, P in A], ck["val"])
+            check_mixed_povm(d, f"{tag} B", B, ck["val"])
+            text.append(f"n_A={len(A)} ({','.join(str(rank(M)) for _, M in B)})")
+            for u in us:
+                check_flat_identities(d, f"{tag} u={u}", A, [M for _, M in B], u, ck)
+        print(f"V18(i) d={d}: outcomes of A, (ranks of the B_b): " + "; ".join(text)
+              + "; u = " + ", ".join(map(str, us)))
+        for c in ck.values():
+            c.close()
+
+    # (ii), (v)
+    d, u, one = 3, F(2), QS(1, 0, 3)
+    ctl = Check("V18(v) control: u^2 = 3 or 5 in place of u^2 = d+1 = 4 breaks N'_b = B_b for the SIC, B_b not prop. to I")
+    for name, A in (("Hesse SIC, 9 outcomes", hesse_sic()), ("four mutually unbiased bases, 12 outcomes", four_bases())):
+        c = Check(f"V18(ii) {name}: rank-one POVM, overlaps, sum_a alpha_a P_a x P_a = (I+F)/4")
+        c.that(same(add(*(sc(w, P) for w, P in A)), lift(eye(d), 3)), "sum A = I")
+        for a, (w, P) in enumerate(A):
+            c.that(w > 0 and same(mul(P, P), P) and same(dag(P), P) and tr(P) == one, f"P_{a}")
+        for (a, (_, P)), (b, (_, Q)) in combinations(enumerate(A), 2):
+            want = F(1, 4) if len(A) == 9 else F(0) if a // 3 == b // 3 else F(1, 3)
+            c.that(tr(mul(P, Q)) == want, f"overlap {a},{b}")
+        for i in range(d):
+            for j in range(d):
+                for k in range(d):
+                    for m in range(d):  # entry <i k| . |j m>
+                        s = QS(0, 0, 3)
+                        for w, P in A:
+                            s = s + P[i][j] * P[k][m] * w
+                        c.that(s == F(int(i == j and k == m) + int(i == m and k == j), 4), f"entry {i}{k},{j}{m}")
+        c.close()
+        ck = {x: Check(f"V18(ii) {name}, u = 2: {v}") for x, v in (
+            ("phi", "Phi_A(X) = (X + tr(X) I)/4 for random X; N'_b = B_b"), ("N", labels["N"]),
+            ("row", "sum_b (G-H) = (9/11) A_a; sum_b H = x^2 alpha_a (I-P_a)"),
+            ("col", "sum_a (G-H) = (9/11) B_b"), ("tot", "sum G = I; sum H = (2/11) I; B is a POVM"))}
+        for j in range(4):
+            X = [[QS(GQ(rng.randint(-5, 5), rng.randint(-5, 5)), GQ(rng.randint(-5, 5), rng.randint(-5, 5)), 3)
+                  for _ in range(d)] for _ in range(d)]
+            ck["phi"].that(same(phi(A, X), sc(F(1, 4), add(X, sc(tr(X), ident(X))))), f"X{j}")
+        for i, (fam, groups) in enumerate((((3, 4), (1, 2)), ((4,), (1, 1)))):
+            B = grouped_povm(d, fam, groups, rng)
+            check_mixed_povm(d, f"B{i}", B, ck["tot"])
+            Bm = [lift(M, 3) for _, M in B]
+            x2, val, Np = check_flat_identities(d, f"B{i}", A, Bm, u, ck)
+            ck["tot"].that(x2 == F(1, 11) and val == F(9, 11), "value 9/11")
+            for b, M in enumerate(Bm):
+                ck["phi"].that(same(Np[b], M), f"B{i} N'_{b}")
+            if len(A) == 9:
+                for u2 in (3, 5):
+                    for b, M in enumerate(Bm):
+                        bad = add(sc(tr(M), ident(M)), sc(u2 - d + 1, M), sc(-u2, phi(A, M)))
+                        if not same(M, sc(tr(M) * F(1, 3), ident(M))):
+                            ctl.that(not same(bad, M), f"u^2={u2} B{i} element {b}")
+        for c in ck.values():
+            c.close()
+
+    # (iii)
+    c = Check("V18(iii) d=3..200: (1+s)^2/(2d+1+2s) > eta0(d), s = sqrt(d+1)")
+    e = Check("V18(iii) d=3..200, exact in Q(sqrt d): (1+sqrt d)^2/(d+2 sqrt d+d) = eta0(d)")
+    p = Check("V18(iii) d=3..200: 3 sqrt d + 2s(sqrt d - 1) - 2d - 1 > sqrt d - 1 > 0 (last step of the proof of (b))")
+    c.that((1 + 2) ** 2 / F(2 * 3 + 1 + 2 * 2) == F(9, 11), "d=3")
+    for d in range(3, 201):
+        s, rt = root(d + 1), root(d)
+        val = (1 + s) * (1 + s) / (2 * d + 1 + 2 * s)
+        c.that(val.lo > ((iv(1) / rt + 1) * F(1, 2)).hi, f"d={d}")
+        q, (_, _, eta0) = QS(0, 1, d), constants(d)
+        e.that((q + 1) * (q + 1) * (q * 2 + 2 * d).inv() == eta0, f"d={d}")
+        p.that((3 * rt + 2 * s * (rt - 1) - 2 * d - 1 - (rt - 1)).lo > 0 and rt.lo > 1, f"d={d}")
+    for x in (c, e, p):
+        x.close()
+    return ctl
+
+
 def main():
     print(f"Exact verifier; seed {SEED}; [n] = number of identities or inequalities checked")
-    controls = run_general()
+    late = {k: Check(v) for k, v in {**LATE, **LATE2}.items()}
+    controls = run_general(late)
     v9c = Check("V9c control: eta0 + 1/1000 breaks the V7 marginal identities")
     run_unbiased(v9c)
     run_constants()
@@ -811,6 +1365,24 @@ def main():
     run_povm_control(rng, ctl["c"])
     for c in ctl.values():
         c.close()
+    rng = random.Random(SEED + 2)  # V13-V14 keep their own generator
+    run_blocks(rng)
+    ctl = {"a": Check("V16a control: r = sqrt k + 1/10 in G of V14 breaks (iii) row identity for every A_a != 0"),
+           "b": Check("V16b control: G of V14 without its mu term breaks (iii) row identity iff A_a^2 != A_a")}
+    run_dilations(rng, ctl)
+    for k in LATE:
+        if k != "V16c":
+            late[k].close()
+    run_residual_constants()
+    for c in (*ctl.values(), late["V16c"]):
+        c.close()
+    rng = random.Random(SEED + 3)  # V17-V18 keep their own generator
+    late["V17d"].close()
+    run_flat(rng)
+    ctl = run_prop6(rng)
+    for k in ("V18r", "V18c", "V18f"):
+        late[k].close()
+    ctl.close()
     print(f"checks counted: {TOTAL[0]}")
     print(f"RESULT: FAILED ({len(FAILED)})" if FAILED else "RESULT: ALL PASS")
     return 1 if FAILED else 0
